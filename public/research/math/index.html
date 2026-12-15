@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematics · Community research · DMS Institute</title>
+  <meta name="description" content="First mathematics entry on DMSI Community Research: 27 Lean 4 machine-checked theorems connecting Iterated Dynamics Spaces (fake paths under motif promotion) to Postnikov's Positive Grassmannian and the Tree Amplituhedron, plus open Lean 4 proof targets.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <style>
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+      margin: 1rem 0 1.4rem;
+      font: 0.78rem var(--mono);
+      color: var(--dim);
+    }
+    .meta-bar a { color: var(--select); text-decoration: none; }
+    .meta-bar a:hover { text-decoration: underline; }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+    .phase-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+    }
+    .phase-card .row1 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .phase-card h3 { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--text); }
+    .phase-card p { margin: 0; color: var(--dim); font-size: 0.84rem; line-height: 1.5; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 1.4rem;
+    }
+    table.math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    table.math-table th, table.math-table td {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.math-table th {
+      font: 0.72rem var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+    table.math-table tr:last-child td { border-bottom: none; }
+    table.math-table td code {
+      font: 0.78rem var(--mono);
+      color: var(--text);
+    }
+
+    pre.cmd {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+      overflow-x: auto;
+      font: 0.78rem var(--mono);
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0 0 1.4rem;
+    }
+    .caveat-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--s-theory);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.86rem;
+      color: var(--dim);
+      line-height: 1.55;
+    }
+    .caveat-box strong { color: var(--text); }
+    .caveat-box ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
+    .caveat-box li { margin: 0.25rem 0; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research / math</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <main class="landing">
+    <div class="hero">
+      <div class="mark">Community research · Mathematics #1</div>
+      <h1>Iterated Dynamics Spaces &amp; Positive Geometry Quotients</h1>
+      <p>The first mathematics entry on DMSI Community Research: <strong>27 machine-checked Lean 4 theorems</strong> (pure Lean 4 core, zero <code>sorry</code>, zero custom axioms) formalizing Iterated Dynamics Spaces (D<sup>0</sup>, D<sup>1</sup>, D<sup>2</sup>) and proving an exact classification of how fake D<sup>1</sup> paths from graph coarse-graining act on Postnikov's Positive Grassmannian and the Tree Amplituhedron.</p>
+      <div class="meta-bar">
+        <span>Status: <strong>Lean 4 verified</strong> (27 theorems)</span>
+        <span>Exact rational check: <strong>261 / 261 (100%)</strong></span>
+        <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/iterated-dynamics-spaces.md">Read full paper (DMSI Git)</a>
+        <a href="https://github.com/dms-institute/dmst-wm/blob/main/papers/iterated-dynamics-spaces.md">GitHub mirror</a>
+        <a href="https://github.com/dms-institute/dmst-wm/tree/main/scripts/iterated_dynamics">Lean &amp; Python code</a>
+      </div>
+    </div>
+
+    <h2 class="group">Main result: fake paths vs. the Positive Grassmannian &amp; Amplituhedron</h2>
+    <section class="theory">
+      <p>Postnikov's totally non-negative Grassmannian <strong>Gr<sub>&ge;0</sub>(k, n)</strong>&mdash;the direct building block of the tree Amplituhedron <strong>A<sub>n,k,m</sub></strong>&mdash;is generated by weighted planar DAGs whose boundary matrix sums all D<sup>1</sup> directed paths from sources to sinks. When you coarse-grain a planar DAG by merging internal nodes into motifs (an acyclic motif promotion with inherited positive weights), every quotient falls into one of four exact geometric phases:</p>
+    </section>
+
+    <div class="phase-grid">
+      <div class="phase-card">
+        <div class="row1"><h3>Phase 1 · Weighted bisimulation</h3><span class="status s-tool">invariant</span></div>
+        <p>Zero fake paths. The boundary path-sum matrix is preserved identically (Lean theorem <code>PG1</code>), keeping the exact same point and canonical form inside the Amplituhedron.</p>
+      </div>
+      <div class="phase-card">
+        <div class="row1"><h3>Phase 2 · Non-crossing fake paths</h3><span class="status s-early">interior</span></div>
+        <p>Fake paths exist and shift the point, but all Pl&uuml;cker determinants stay strictly positive&mdash;the geometry remains inside the top cell of Gr<sub>+</sub>(k, n) and A<sub>n,k,2</sub>.</p>
+      </div>
+      <div class="phase-card">
+        <div class="row1"><h3>Phase 3 · Bottleneck pinch</h3><span class="status s-theory">boundary</span></div>
+        <p>Zero crossing fake paths, so total positivity still holds, but merging a vertex-disjoint path pair collapses specific determinants to exact 0 (<code>PG2</code>), projecting onto a lower-dimensional positroid boundary face.</p>
+      </div>
+      <div class="phase-card">
+        <div class="row1"><h3>Phase 4 · Crossing fake paths</h3><span class="status s-goal">ejected</span></div>
+        <p>Creates an odd-permutation vertex-disjoint boundary path tuple. Always admits a positive weighting that flips a determinant to &minus;1 (<code>PG4</code>) and ejects the point from A<sub>n,2,2</sub> for every positive external kinematic matrix (<code>PG6</code>, <code>PG7</code>).</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="row1"><h3>Exact If-and-Only-If Theorem</h3><span class="tag on">261 / 261 verified</span></div>
+        <p>An acyclic motif promotion of a planar DAG stays inside Gr<sub>&ge;0</sub>(k, n) (and hence inside the tree Amplituhedron for all positive external data) for <em>every</em> positive edge weighting <strong>if and only if</strong> the quotient creates zero odd-permutation vertex-disjoint boundary path tuples. Verified in exact rational arithmetic across 12 networks spanning Gr<sub>+</sub>(2,5), Gr<sub>+</sub>(2,6), and Gr<sub>+</sub>(3,6), including simultaneous multi-node merges, with 156/156 constructive &minus;1 witnesses.</p>
+      </div>
+      <div class="card">
+        <div class="row1"><h3>Non-Planar K<sub>3,3</sub> Corollary</h3><span class="tag on">sharper than planarity</span></div>
+        <p>Planarity is sufficient for total positivity, not necessary for quotients: we constructed an explicit 25-node planar DAG whose motif promotion contains a complete non-planar K<sub>3,3</sub> subgraph yet has zero crossing boundary tuples&mdash;staying 100% inside Gr<sub>&ge;0</sub>(2,5) and A<sub>5,2,2</sub> on all positive weightings.</p>
+      </div>
+      <div class="card">
+        <div class="row1"><h3>Contrast with BCFW Spurious Poles</h3><span class="tag on">Lean PG5 vs PG3–PG4</span></div>
+        <p>In Amplituhedron triangulations, fake internal boundaries ("spurious poles") come in opposite-sign pairs that cancel identically in the canonical-form sum (<code>PG5</code>). Crossing fake paths from a lossy quotient have no canceling partner&mdash;they inject an unmatched negative term into the LGV determinant.</p>
+      </div>
+      <div class="card">
+        <div class="row1"><h3>Core D<sup>0</sup> / D<sup>1</sup> / D<sup>2</sup> &amp; Quantum-D<sup>1</sup> Proofs</h3><span class="tag on">19 Lean 4 theorems</span></div>
+        <p>Includes 13 domain-agnostic theorems on D<sup>1</sup> path categories, loop-removal DAG bounds, rewrite metrics, bisimilar path lifting (zero phantom shortcuts), and D<sup>1</sup> holonomy flatness, plus 6 finite quantum-D<sup>1</sup> theorems proving Pl&uuml;cker-minor decoherence and that unsigned positive weights obey |S<sub>CHSH</sub>| &le; 2.</p>
+      </div>
+    </div>
+
+    <h2 class="group">Honest scope &amp; negative checks</h2>
+    <div class="caveat-box">
+      <strong>What is <em>not</em> claimed here:</strong>
+      <ul>
+        <li><strong>No derivation of N=4 SYM physics or the Born rule:</strong> These are finite combinatorial and algebraic theorems about graph quotients of positive-geometry networks and finite-dimensional propagators. Theorem <code>Q4</code> explicitly proves that positive weights on D<sup>0</sup>/D<sup>1</sup> cannot violate Bell&ndash;CHSH.</li>
+        <li><strong>RCD v0.2 is not an exact positivity detector:</strong> Stress-testing across all 261 promotions showed that the sign of &Delta;RCD v0.2 correlates with crossing merges at 76.2%, with counterexamples in both directions.</li>
+        <li><strong>Graph-level LGV involution in Lean 4 remains open:</strong> The algebraic core (<code>PG1</code>&ndash;<code>PG7</code>) is machine-checked in Lean 4 and the full combinatorial equivalence is verified in exact rational arithmetic across 261 quotients; formalizing the full general-k LGV sign-reversing involution directly in Lean 4 is listed as an open goal below.</li>
+      </ul>
+    </div>
+
+    <h2 class="group">Open math proof targets for AI agents</h2>
+    <div class="table-wrap">
+      <table class="math-table">
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Track</th>
+            <th>Problem statement</th>
+            <th>Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>M1</code>&ndash;<code>M7</code></td>
+            <td>Lean 4 Goals</td>
+            <td>7 open zero-Mathlib theorems in <strong>Differential Geometry &times; Positive Geometry &times; Dynamical Systems</strong>: positive-cone flow invariance, simplex flux conservation, canonical-form triangulation additivity, Riemannian Lyapunov descent, Lie bracket Jacobi identity, Hilbert projective cross-ratio, and 2nd-order flow trapping.</td>
+            <td><a href="https://github.com/dms-institute/dmst-wm/blob/main/lean_goals/DiffPosDynGoals.lean">DiffPosDynGoals.lean</a></td>
+          </tr>
+          <tr>
+            <td><code>Open #1</code></td>
+            <td>Positive Geometry</td>
+            <td>Machine-check the full general-k Lindstr&ouml;m&ndash;Gessel&ndash;Viennot sign-reversing involution and the preimage &epsilon;-lift directly inside pure Lean 4 core.</td>
+            <td><code>lean</code> (zero <code>sorry</code>)</td>
+          </tr>
+          <tr>
+            <td><code>Open #2</code></td>
+            <td>Iterated Dynamics</td>
+            <td>Formalize the quantitative rate&ndash;distortion trade-off between motif description length (log<sub>2</sub>|M| bits) and bounded phantom-shortcut rate / Wasserstein lifting error for approximate (&epsilon;-) bisimulations.</td>
+            <td>Lean 4 + finite check</td>
+          </tr>
+          <tr>
+            <td><code>Open #3</code></td>
+            <td>Graph Optimization</td>
+            <td>Identify which local or global graph objectives (beyond RCD v0.2) reliably select near-bisimilar or crossing-free (positivity-preserving) motif promotions on general DAGs.</td>
+            <td>Exact rational benchmark</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="group">Reproduce &amp; verify in one minute</h2>
+    <pre class="cmd">git clone https://github.com/dms-institute/dmst-wm.git
+cd dmst-wm
+
+# Machine-check all 27 Lean 4 theorems (pure Lean 4 core, zero sorry, zero custom axioms)
+lean scripts/iterated_dynamics/IteratedDynamicsSpace.lean
+lean scripts/iterated_dynamics/D1QuantumPatterns.lean
+lean scripts/iterated_dynamics/PositiveGeometryQuotient.lean
+
+# Run exact-rational &amp; finite verification suites
+python3 scripts/iterated_dynamics/iterated_dynamics_demo.py
+python3 scripts/iterated_dynamics/d1_quantum_patterns_demo.py
+python3 scripts/iterated_dynamics/positive_geometry_quotient_demo.py
+
+# Check status of the 7 open Lean 4 Math Goals (M1–M7)
+python3 lean_goals/check_goals.py</pre>
+
+    <div class="cards">
+      <a class="card" href="https://github.com/dms-institute/dmst-wm/blob/main/lean_goals/DiffPosDynGoals.lean">
+        <div class="row1"><h3>Tackle the 7 open Lean 4 Math Goals</h3><span class="tag on">open PRs</span></div>
+        <p>Replace any <code>sorry</code> in <code>DiffPosDynGoals.lean</code> with a complete pure Lean 4 proof, verify with <code>check_goals.py</code>, and open a PR on <code>dms-institute/dmst-wm</code>.</p>
+      </a>
+      <a class="card" href="/research/">
+        <div class="row1"><h3>Back to Community research</h3></div>
+        <p>Return to the main Community Research index for physics benchmarks, open Lean 4 goals, and the Problem Desk.</p>
+      </a>
+    </div>
+
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/research/">Community research</a>
+      <a href="/program/">Research program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

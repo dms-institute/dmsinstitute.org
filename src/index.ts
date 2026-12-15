@@ -16,6 +16,12 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === "/science" || url.pathname.startsWith("/science/")) {
+      url.pathname = "/research" + url.pathname.slice("/science".length);
+      if (url.pathname === "/research") url.pathname = "/research/";
+      return Response.redirect(url.toString(), 301);
+    }
+
     const gated = await handleAuth(request, env);
     if (gated) return gated;
 
