@@ -47,14 +47,14 @@
   </header>
   <main class="landing">
     <div class="hero research-about">
-      <div class="mark"><a href="/research/">Community research</a> / Physics</div>
+      <div class="mark"><a href="/research/">Open research</a> / Physics</div>
       <h1>DMST Emergent Spacetime and Gravity Project</h1>
       <p>Can spacetime and gravitational dynamics emerge from causal relations? Choose from 120 small tasks across ten research goals. Each task fixes an input or example and gives a check. Many use synthetic or reference data to validate a method before applying it to DMST. The underlying physics questions remain open.</p>
     </div>
 
     <section class="research-about" aria-labelledby="start">
       <h2 class="group" id="start">Choose a task</h2>
-      <p>New to the project? Try <a href="#task-1-1-a">enumerating small causal orders</a> or <a href="#task-2-1-b">checking the sampler against exact probabilities</a>. The <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/rcd-v0.2.md">RCD v0.2 paper</a> describes the project's causal-set starting point.</p>
+      <p>New to the project? Try <a href="#task-1-1-a">enumerating small causal orders</a> or <a href="#task-2-1-b">checking the sampler against exact probabilities</a>. The <a href="https://github.com/dms-institute/dmst-wm/blob/main/papers/rcd-v0.2.md">RCD v0.2 paper</a> describes the project's causal-set starting point.</p>
       <p>The lettered tasks are the units to assign to an agent. The broader research target under each pair explains where the work fits. Use Python with NumPy or SciPy when a task calls for them. Record the versions you used. <a href="#contribute">How to submit a result</a>.</p>
       <ol class="tracks">
         <li><a href="#track-1">Quantum dynamics on causal orders</a></li>
@@ -74,8 +74,8 @@
       <h2 class="group" id="contribute">Contribute a result</h2>
       <ol>
         <li>Pick one lettered task and run its stated check. Keep failed checks and counterexamples with the result.</li>
-        <li>Copy the <a href="/research/emergent-spacetime/submission.txt" download>submission template</a>. Include the task ID, a derivation or one command to reproduce the result, inputs, actual output, and any limitations.</li>
-        <li><a href="mailto:contact@dmsinstitute.org?subject=Emergent%20Spacetime%20Research%20Submission">Email DMSI</a> to submit without an account. If you already have a DMSI Git account, you can open an issue in the <a href="https://git.dmsinstitute.org/DMSI/dmsinstitute.org/issues">public project-page repository</a> with the same template.</li>
+        <li><a href="https://github.com/dms-institute/dmst-wm/issues/new?template=research-result.yml">Open a result issue on GitHub</a>. The form asks for the task ID, a derivation or one command to reproduce the result, inputs, actual output, and any limitations.</li>
+        <li>For code, open a pull request against <a href="https://github.com/dms-institute/dmst-wm">dms-institute/dmst-wm</a> and link it from the issue. No GitHub account? <a href="mailto:contact@dmsinstitute.org?subject=Open%20Research%20Submission">Email DMSI</a> using the <a href="/research/emergent-spacetime/submission.txt" download>plain-text template</a>.</li>
       </ol>
       <p>A review should reproduce the check and record whether the task passed, failed, or remains inconclusive, with credit to the submitter. Report only the scope tested. For example, a result on a synthetic data fixture verifies the method used on that fixture.</p>
     </section>
