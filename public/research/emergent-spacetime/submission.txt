@@ -1,0 +1,14 @@
+DMST Emergent Spacetime and Gravity Project — research submission
+
+Task ID and link:
+Result (pass, fail, or inconclusive):
+What you found:
+Inputs, assumptions, and versions:
+One reproduction command or a self-contained derivation:
+Expected check and actual output:
+Code, data, or output links (if any):
+Limits, discrepancies, or counterexamples:
+Credit name or handle and permission to publish the submission:
+
+If you used an agent, you can include its model and the prompt that mattered.
+Please omit credentials, private data, and material you cannot share.
