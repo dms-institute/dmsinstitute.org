@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DMST Emergent Spacetime and Gravity Project · DMS Institute</title>
+  <meta name="description" content="Sixty checkable research tasks on causal orders, emergent spacetime, gravity, matter, and observations.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <style>
+    .track { margin-top: 2.2rem; }
+    .track > p { max-width: 72ch; color: var(--dim); }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.35rem 1.5rem; padding-inline-start: 1.5rem; }
+    .tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0.75rem; }
+    .tasks h3 { margin-bottom: 0.55rem; }
+    .tasks .check { margin-bottom: 0; color: var(--text); }
+    .task-id { margin-right: 0.3rem; font: 0.8rem var(--mono); }
+    .tracks a, .task-id, .research-about a { color: var(--select); }
+    .track h2, .tasks article { scroll-margin-top: 5rem; }
+    .tasks article:target { border-color: var(--select); }
+    .research-about { max-width: 72ch; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero research-about">
+      <div class="mark"><a href="/research/">Community research</a> / Physics</div>
+      <h1>DMST Emergent Spacetime and Gravity Project</h1>
+      <p>Can spacetime and gravitational dynamics emerge from causal relations? This project breaks ten research goals into 60 open tasks. Each asks for a small calculation, a proof, or a reproducible test. The checks establish what each task can decide. The full physical theory remains open.</p>
+    </div>
+
+    <section class="research-about" aria-labelledby="start">
+      <h2 class="group" id="start">Choose a task</h2>
+      <p>New to the project? Try <a href="#task-1-1">enumerating small causal orders</a> or <a href="#task-2-1">checking the sampler against exact probabilities</a>. The <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/rcd-v0.2.md">RCD v0.2 paper</a> describes the project's causal-set starting point.</p>
+      <p>Share the task ID, assumptions, code or derivation, and how to rerun the check. Include seeds and tolerances where relevant. Counterexamples and inconclusive results are useful. <a href="/contact/">Contact DMSI to contribute</a>.</p>
+      <ol class="tracks">
+        <li><a href="#track-1">Quantum dynamics on causal orders</a></li>
+        <li><a href="#track-2">Emergent 3+1-dimensional spacetime</a></li>
+        <li><a href="#track-3">Continuum limit</a></li>
+        <li><a href="#track-4">Quantum consistency</a></li>
+        <li><a href="#track-5">Recover long-distance gravity</a></li>
+        <li><a href="#track-6">Matter backreaction</a></li>
+        <li><a href="#track-7">Interacting matter</a></li>
+        <li><a href="#track-8">Horizon thermodynamics</a></li>
+        <li><a href="#track-9">Extreme regimes</a></li>
+        <li><a href="#track-10">A decisive prediction</a></li>
+      </ol>
+    </section>
+
+    <section class="track" aria-labelledby="track-1">
+      <h2 class="group" id="track-1">Quantum dynamics on causal orders</h2>
+      <p>Define a quantum model on finite causal orders, with consistent composition and a rule for physical probabilities.</p>
+      <div class="tasks">
+        <article class="project" id="task-1-1">
+          <h3><a class="task-id" href="#task-1-1" aria-label="Link to task 1.1">1.1</a> Finite order fixtures</h3>
+          <p>Enumerate all labelled partial orders up to four events in Python by generating binary relations and retaining irreflexive, transitive ones. Canonicalize each under permutations.</p>
+          <p class="check"><strong>Check.</strong> Publish the labelled and unlabelled counts. Compare the unlabelled counts against a second enumerator based on transitive closures of DAGs.</p>
+        </article>
+        <article class="project" id="task-1-2">
+          <h3><a class="task-id" href="#task-1-2" aria-label="Link to task 1.2">1.2</a> Relabelling of an amplitude</h3>
+          <p>Choose one explicit complex weight built from event count, link count and two-event interval count. Evaluate it on all fixtures from Task 1.1 and their permuted copies.</p>
+          <p class="check"><strong>Check.</strong> Give a short invariance proof and a test failing on a deliberately label-dependent weight.</p>
+        </article>
+        <article class="project" id="task-1-3">
+          <h3><a class="task-id" href="#task-1-3" aria-label="Link to task 1.3">1.3</a> Two-step composition</h3>
+          <p>For a three-event growth model with an explicit transition matrix, compute the amplitude of each endpoint by path enumeration and by matrix multiplication.</p>
+          <p class="check"><strong>Check.</strong> Match complex amplitudes term for term. Include two paths whose amplitudes cancel.</p>
+        </article>
+        <article class="project" id="task-1-4">
+          <h3><a class="task-id" href="#task-1-4" aria-label="Link to task 1.4">1.4</a> Norm conservation for one update</h3>
+          <p>On a specified finite growth basis, form the update matrix of one candidate rule and compute U†U. Try normalizing its columns.</p>
+          <p class="check"><strong>Check.</strong> Report the Gram matrix and identify the smallest example where column normalization succeeds or where a nonzero overlap still prevents an isometry.</p>
+        </article>
+        <article class="project" id="task-1-5">
+          <h3><a class="task-id" href="#task-1-5" aria-label="Link to task 1.5">1.5</a> Sampling complex sums</h3>
+          <p>Estimate a single finite amplitude sum with exact enumeration and with importance sampling using the magnitudes of the same weights.</p>
+          <p class="check"><strong>Check.</strong> Derive the unbiased estimator, measure its uncertainty across repeated runs, and include a phase-cancellation case where the signal-to-noise ratio deteriorates.</p>
+        </article>
+        <article class="project" id="task-1-6">
+          <h3><a class="task-id" href="#task-1-6" aria-label="Link to task 1.6">1.6</a> A normalized measurement example</h3>
+          <p>For a finite model with a normalized state vector and an explicit orthogonal endpoint partition, implement the squared-norm probability rule.</p>
+          <p class="check"><strong>Check.</strong> Show nonnegative probabilities that sum to one and distinguish coherent merging before measurement from coarse-graining after measurement.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-2">
+      <h2 class="group" id="track-2">Emergent 3+1-dimensional spacetime</h2>
+      <p>Test whether the dynamics can select extended Lorentzian geometry without a dimension prior.</p>
+      <div class="tasks">
+        <article class="project" id="task-2-1">
+          <h3><a class="task-id" href="#task-2-1" aria-label="Link to task 2.1">2.1</a> Audit the sampler against exact probabilities</h3>
+          <p>With an explicit state-space convention and fixed trial action, enumerate orders through four or five events. Compute the transition matrix of the proposed Monte Carlo moves, including rejections.</p>
+          <p class="check"><strong>Check.</strong> Check row normalization, detailed balance against exact weights, and connectivity of the transition graph. Report any disconnected classes.</p>
+        </article>
+        <article class="project" id="task-2-2">
+          <h3><a class="task-id" href="#task-2-2" aria-label="Link to task 2.2">2.2</a> Build a dimension reference set</h3>
+          <p>Generate small causal diamonds from flat 1+1D, 2+1D and 3+1D spacetime, alongside same-size chains and three-layer orders.</p>
+          <p class="check"><strong>Check.</strong> Release fixed seeds and compare ordering fraction and longest-chain scaling. Report which pairs each statistic confuses.</p>
+        </article>
+        <article class="project" id="task-2-3">
+          <h3><a class="task-id" href="#task-2-3" aria-label="Link to task 2.3">2.3</a> Construct a layered false positive</h3>
+          <p>Tune a layered DAG so its ordering fraction agrees with that of a 3+1D reference sample.</p>
+          <p class="check"><strong>Check.</strong> Show agreement on ordering fraction and test whether height or interval abundances separate them on held-out seeds.</p>
+        </article>
+        <article class="project" id="task-2-4">
+          <h3><a class="task-id" href="#task-2-4" aria-label="Link to task 2.4">2.4</a> Reproduce the resolvent trace degeneracy</h3>
+          <p>For two layers of equal size, construct binary link matrices as block diagonals of all-ones blocks and evaluate the positive-spectrum trace of the Hasse resolvent commutator.</p>
+          <p class="check"><strong>Check.</strong> Derive the trace from the singular values of the blocks. Verify that a matching and a complete bipartite order have equal trace and unequal link counts.</p>
+        </article>
+        <article class="project" id="task-2-5">
+          <h3><a class="task-id" href="#task-2-5" aria-label="Link to task 2.5">2.5</a> Count the competing orders</h3>
+          <p>For a stated measure on labelled two-layer orders with n events on each layer, compute the multiplicity of perfect matchings and of the complete bipartite order.</p>
+          <p class="check"><strong>Check.</strong> Derive both counts and calculate their aggregate weight ratio under any equal-per-order weight. Cross-check by enumerating n up to three.</p>
+        </article>
+        <article class="project" id="task-2-6">
+          <h3><a class="task-id" href="#task-2-6" aria-label="Link to task 2.6">2.6</a> Check mixing at two sizes</h3>
+          <p>For one documented action and reversible proposal, start chains from a layered order, a chain and a flat sprinkling. Record time series of height, interval abundances and action.</p>
+          <p class="check"><strong>Check.</strong> Report between-start agreement, autocorrelation and observed transitions at two small sizes. Flag separated chains as inconclusive for equilibrium.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-3">
+      <h2 class="group" id="track-3">Continuum limit</h2>
+      <p>Define refinement and test convergence and regulator dependence at fixed physical separation.</p>
+      <div class="tasks">
+        <article class="project" id="task-3-1">
+          <h3><a class="task-id" href="#task-3-1" aria-label="Link to task 3.1">3.1</a> Fixed-volume refinement set</h3>
+          <p>Sprinkle one flat 1+1D causal diamond at three densities, keeping the physical region, mass and separation bins fixed.</p>
+          <p class="check"><strong>Check.</strong> Release coordinates and seeds. Compare empirical counts and separation histograms with interval volume and sampling expectations.</p>
+        </article>
+        <article class="project" id="task-3-2">
+          <h3><a class="task-id" href="#task-3-2" aria-label="Link to task 3.2">3.2</a> Check a scalar retarded kernel</h3>
+          <p>For timelike pairs in the interior of the flat diamond, compare a stated causal-set scalar retarded kernel with the 1+1D Klein–Gordon kernel.</p>
+          <p class="check"><strong>Check.</strong> Publish errors and uncertainties in fixed separation bins at the three densities. Include spacelike pairs as a zero-support check.</p>
+        </article>
+        <article class="project" id="task-3-3">
+          <h3><a class="task-id" href="#task-3-3" aria-label="Link to task 3.3">3.3</a> Separate boundary from density effects</h3>
+          <p>At the same density, evaluate a single bulk observable on aligned interior pairs in two causal diamonds of different sizes.</p>
+          <p class="check"><strong>Check.</strong> Report paired differences for interior and near-boundary bins, with a repeat at a second density.</p>
+        </article>
+        <article class="project" id="task-3-4">
+          <h3><a class="task-id" href="#task-3-4" aria-label="Link to task 3.4">3.4</a> Test one regulator change</h3>
+          <p>On identical fixtures, evaluate the same scalar observable with two explicit spectral cutoffs and one fixed physical smearing scale.</p>
+          <p class="check"><strong>Check.</strong> Plot the paired differences against density and report whether they shrink over the tested range.</p>
+        </article>
+        <article class="project" id="task-3-5">
+          <h3><a class="task-id" href="#task-3-5" aria-label="Link to task 3.5">3.5</a> Hold out a scale when fitting</h3>
+          <p>Fit one running parameter to one separation bin at each density and predict the observable in a second, predeclared bin.</p>
+          <p class="check"><strong>Check.</strong> Publish fitted values and held-out residuals against a fixed-parameter baseline and report sensitivity to the calibration bin.</p>
+        </article>
+        <article class="project" id="task-3-6">
+          <h3><a class="task-id" href="#task-3-6" aria-label="Link to task 3.6">3.6</a> Compare boosted probes</h3>
+          <p>In a common interior region, compare pairs with the same invariant separation and different rapidities, using matched bins and a common observable.</p>
+          <p class="check"><strong>Check.</strong> Report their difference with sampling uncertainty at two densities and repeat with a tighter boundary exclusion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-4">
+      <h2 class="group" id="track-4">Quantum consistency</h2>
+      <p>Test positivity, commutation and time evolution before extending the construction to dynamical geometry.</p>
+      <div class="tasks">
+        <article class="project" id="task-4-1">
+          <h3><a class="task-id" href="#task-4-1" aria-label="Link to task 4.1">4.1</a> Check finite vacuum positivity</h3>
+          <p>Build W as the positive spectral part of the Hermitian matrix i(Gᵣ − Gᵣᵀ) for a real retarded kernel on small orders.</p>
+          <p class="check"><strong>Check.</strong> Check Hermiticity, nonnegative eigenvalues within numerical tolerance and reconstruction of the commutator. Include an order with an exact zero mode.</p>
+        </article>
+        <article class="project" id="task-4-2">
+          <h3><a class="task-id" href="#task-4-2" aria-label="Link to task 4.2">4.2</a> Spacelike commutation test</h3>
+          <p>Mark unrelated pairs in a small diamond, then compute the commutator from the retarded kernel.</p>
+          <p class="check"><strong>Check.</strong> Verify zero entries for all unrelated pairs and a nonzero timelike example. Introduce a known spacelike entry and show the test catches it.</p>
+        </article>
+        <article class="project" id="task-4-3">
+          <h3><a class="task-id" href="#task-4-3" aria-label="Link to task 4.3">4.3</a> Track null directions</h3>
+          <p>Compute the null space of the finite commutator, project onto its complement and reconstruct the commutator on the reduced space.</p>
+          <p class="check"><strong>Check.</strong> Compare ranks and reconstruction errors for an exact zero mode and a group of near-zero modes at declared tolerances.</p>
+        </article>
+        <article class="project" id="task-4-4">
+          <h3><a class="task-id" href="#task-4-4" aria-label="Link to task 4.4">4.4</a> Audit a boundary transfer</h3>
+          <p>For a two-slice Gaussian toy model, derive the proposed transfer and the prescribed physical norm.</p>
+          <p class="check"><strong>Check.</strong> Compute whether the norm is conserved for a basis of inputs, and show how a nonunitary damping factor changes the answer.</p>
+        </article>
+        <article class="project" id="task-4-5">
+          <h3><a class="task-id" href="#task-4-5" aria-label="Link to task 4.5">4.5</a> Compare short-distance behavior</h3>
+          <p>Choose a free scalar benchmark in 3+1D flat spacetime and compare the leading spacelike two-point singularity with sampled, physically smeared short-distance bins.</p>
+          <p class="check"><strong>Check.</strong> Declare smearing widths and separation windows. Check scaling against the flat reference with a wrong-power control and report the resolved range.</p>
+        </article>
+        <article class="project" id="task-4-6">
+          <h3><a class="task-id" href="#task-4-6" aria-label="Link to task 4.6">4.6</a> Check a reduced state exactly</h3>
+          <p>Build a pure two-oscillator Gaussian state and compute the reduced entropy of each oscillator using its covariance matrix.</p>
+          <p class="check"><strong>Check.</strong> Compare against an independent two-mode squeezed-state formula. Verify zero full-state entropy and equal complementary entropies for this fixture.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-5">
+      <h2 class="group" id="track-5">Recover long-distance gravity</h2>
+      <p>Probe a candidate effective description for Einstein dynamics, tensor modes and universal coupling.</p>
+      <div class="tasks">
+        <article class="project" id="task-5-1">
+          <h3><a class="task-id" href="#task-5-1" aria-label="Link to task 5.1">5.1</a> Recover the Newtonian benchmark</h3>
+          <p>Solve the linear Poisson equation for a Gaussian spherical density on a grid and compare the radial acceleration with the enclosed-mass formula.</p>
+          <p class="check"><strong>Check.</strong> Publish the relative error away from the origin at three grid spacings. Document the boundary treatment and total mass.</p>
+        </article>
+        <article class="project" id="task-5-2">
+          <h3><a class="task-id" href="#task-5-2" aria-label="Link to task 5.2">5.2</a> Verify the tensor projector</h3>
+          <p>For nonzero spatial wavevectors along an axis and off axis, construct the three-dimensional transverse-traceless projector on symmetric tensors.</p>
+          <p class="check"><strong>Check.</strong> Check rank two, idempotence, transversality and zero trace, and test that a longitudinal perturbation is removed.</p>
+        </article>
+        <article class="project" id="task-5-3">
+          <h3><a class="task-id" href="#task-5-3" aria-label="Link to task 5.3">5.3</a> Measure the free tensor dispersion</h3>
+          <p>Using one explicit quadratic candidate tensor kernel, find its low-frequency pole for two wavelengths at fixed regulator and repeat with refinement.</p>
+          <p class="check"><strong>Check.</strong> Report the phase velocity, convergence and pole residue sign. State the searched frequency window and any extra roots found there.</p>
+        </article>
+        <article class="project" id="task-5-4">
+          <h3><a class="task-id" href="#task-5-4" aria-label="Link to task 5.4">5.4</a> Separate background and kinetic response</h3>
+          <p>Put a static shear and an oscillatory weak shear of equal amplitude on the same periodic box and compute the candidate quadratic response.</p>
+          <p class="check"><strong>Check.</strong> Fit only after checking amplitude-squared scaling. Report the static response, kinetic coefficient and sensitivity to frequency.</p>
+        </article>
+        <article class="project" id="task-5-5">
+          <h3><a class="task-id" href="#task-5-5" aria-label="Link to task 5.5">5.5</a> Use one Newton coupling twice</h3>
+          <p>Fit one linearized coupling to a static-source benchmark, then freeze it and predict the response to a different source profile using the same equations.</p>
+          <p class="check"><strong>Check.</strong> Compare held-out residuals with the corresponding continuum benchmark and report whether one coupling fits both within the declared error.</p>
+        </article>
+        <article class="project" id="task-5-6">
+          <h3><a class="task-id" href="#task-5-6" aria-label="Link to task 5.6">5.6</a> Test equal-mass source profiles</h3>
+          <p>For two smooth spherical sources of equal mass and compact support, evaluate far-field acceleration in the candidate weak-field model.</p>
+          <p class="check"><strong>Check.</strong> Compare the profiles at common exterior radii, including grid refinement. Use a deliberately screened response to show the test can distinguish deviations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-6">
+      <h2 class="group" id="track-6">Matter backreaction</h2>
+      <p>Build tests for a conserved matter source and mutually consistent geometry and matter evolution.</p>
+      <div class="tasks">
+        <article class="project" id="task-6-1">
+          <h3><a class="task-id" href="#task-6-1" aria-label="Link to task 6.1">6.1</a> Check the free matter stress tensor</h3>
+          <p>On a periodic grid, evolve a free scalar standing wave and construct a discrete stress tensor for the update scheme.</p>
+          <p class="check"><strong>Check.</strong> Compare its energy and local continuity residual against the continuum solution at three resolutions. Include an intentionally inconsistent stencil.</p>
+        </article>
+        <article class="project" id="task-6-2">
+          <h3><a class="task-id" href="#task-6-2" aria-label="Link to task 6.2">6.2</a> Test conservation of a matter source</h3>
+          <p>Use a smooth conserved continuum source as input to a discrete weak-field solver and evaluate its discrete divergence.</p>
+          <p class="check"><strong>Check.</strong> Report the residual scaling and rerun with an injected nonconserved component whose divergence is known.</p>
+        </article>
+        <article class="project" id="task-6-3">
+          <h3><a class="task-id" href="#task-6-3" aria-label="Link to task 6.3">6.3</a> Propagate a linear constraint</h3>
+          <p>Initialize one linear constraint on a periodic weak-field toy system and evolve it with the corresponding matter source.</p>
+          <p class="check"><strong>Check.</strong> Track the maximum constraint residual over a fixed physical duration with and without a known constraint violation at initialization.</p>
+        </article>
+        <article class="project" id="task-6-4">
+          <h3><a class="task-id" href="#task-6-4" aria-label="Link to task 6.4">6.4</a> Run one feedback step</h3>
+          <p>For a weak prescribed scalar wave, compute the metric response and its leading correction to the scalar wave operator.</p>
+          <p class="check"><strong>Check.</strong> Compare the first-order matter correction with a finite difference in source amplitude. Repeat with the coupling switched off as a control.</p>
+        </article>
+        <article class="project" id="task-6-5">
+          <h3><a class="task-id" href="#task-6-5" aria-label="Link to task 6.5">6.5</a> Test vacuum subtraction in a box</h3>
+          <p>Choose one regulated free-field energy density and subtract a reference state at the same regulator and box size.</p>
+          <p class="check"><strong>Check.</strong> Compare the two raw energies and their difference under refinement. Include a one-mode excitation with a known discrete energy gap.</p>
+        </article>
+        <article class="project" id="task-6-6">
+          <h3><a class="task-id" href="#task-6-6" aria-label="Link to task 6.6">6.6</a> Map feedback stability</h3>
+          <p>Use a two-mode toy system with an explicit coupled update, and scan a small grid of timestep and coupling values.</p>
+          <p class="check"><strong>Check.</strong> Compare the observed growth rate with the eigenvalues of the linear update matrix. Delimit the stable range for that toy model.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-7">
+      <h2 class="group" id="track-7">Interacting matter</h2>
+      <p>Identify which ingredients of gauge dynamics and fermion matter can be recovered in a common model.</p>
+      <div class="tasks">
+        <article class="project" id="task-7-1">
+          <h3><a class="task-id" href="#task-7-1" aria-label="Link to task 7.1">7.1</a> Verify U(1) link covariance</h3>
+          <p>On a four-event diamond, put phases on directed links, transform them with independent endpoint phases, and build a path-sum kernel.</p>
+          <p class="check"><strong>Check.</strong> Show the predicted endpoint transformation of the kernel and invariance of the magnitude of a chosen matrix element.</p>
+        </article>
+        <article class="project" id="task-7-2">
+          <h3><a class="task-id" href="#task-7-2" aria-label="Link to task 7.2">7.2</a> Detect a gauge-invariant loop</h3>
+          <p>On the same diamond, form the relative phase of transports along the two directed paths between its endpoints.</p>
+          <p class="check"><strong>Check.</strong> Recover a unit phase for pure-gauge links and a specified nontrivial phase after changing one edge. Test invariance with random vertex phases.</p>
+        </article>
+        <article class="project" id="task-7-3">
+          <h3><a class="task-id" href="#task-7-3" aria-label="Link to task 7.3">7.3</a> Compare scalar and spinor propagation</h3>
+          <p>Implement a free 1+1D Dirac kernel using an explicit derivative of the scalar kernel and test a flat benchmark.</p>
+          <p class="check"><strong>Check.</strong> Compare its independent matrix components with the continuum kernel on interior timelike pairs and record errors under refinement.</p>
+        </article>
+        <article class="project" id="task-7-4">
+          <h3><a class="task-id" href="#task-7-4" aria-label="Link to task 7.4">7.4</a> Search for extra low-energy modes</h3>
+          <p>For a small free fermion operator at two resolutions, inspect its lowest singular modes and their overlaps with a chosen long-wavelength basis.</p>
+          <p class="check"><strong>Check.</strong> Compare with a known discretization that has extra modes. Report unresolved modes and the spectral window tested.</p>
+        </article>
+        <article class="project" id="task-7-5">
+          <h3><a class="task-id" href="#task-7-5" aria-label="Link to task 7.5">7.5</a> Audit candidate chiral charges</h3>
+          <p>For one specified abelian set of left-handed charges, compute its cubic and mixed gravitational anomaly coefficients from the charge list.</p>
+          <p class="check"><strong>Check.</strong> Cross-check by hand and by code with a vectorlike control and a deliberately anomalous set. State the anomaly conditions tested.</p>
+        </article>
+        <article class="project" id="task-7-6">
+          <h3><a class="task-id" href="#task-7-6" aria-label="Link to task 7.6">7.6</a> Check a lowest-order Ward identity</h3>
+          <p>For one chosen finite abelian matter action, vary the field and links by an infinitesimal local phase, and derive the resulting discrete identity.</p>
+          <p class="check"><strong>Check.</strong> Verify the identity with central finite differences at several step sizes. Include a deliberately noncovariant term as a negative control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-8">
+      <h2 class="group" id="track-8">Horizon thermodynamics</h2>
+      <p>Test entropy and detector benchmarks before making claims about black-hole formation and evaporation.</p>
+      <div class="tasks">
+        <article class="project" id="task-8-1">
+          <h3><a class="task-id" href="#task-8-1" aria-label="Link to task 8.1">8.1</a> Reproduce the thermal ratio</h3>
+          <p>For a fixed free-field detector benchmark with constant acceleration, calculate the excitation-to-de-excitation ratio at several positive energy gaps.</p>
+          <p class="check"><strong>Check.</strong> Compare with the known thermal ratio at matched acceleration. If using finite switching, report dependence on duration and switching shape.</p>
+        </article>
+        <article class="project" id="task-8-2">
+          <h3><a class="task-id" href="#task-8-2" aria-label="Link to task 8.2">8.2</a> Check horizon area bookkeeping</h3>
+          <p>Vary the transverse size of a fixed-depth 3+1D Rindler-like region and measure a stated entropy estimator at one fixed physical regulator.</p>
+          <p class="check"><strong>Check.</strong> Compare area and volume fits on held-out sizes. Report the geometry, region fractions, and uncertainty at each size.</p>
+        </article>
+        <article class="project" id="task-8-3">
+          <h3><a class="task-id" href="#task-8-3" aria-label="Link to task 8.3">8.3</a> Separate area from cutoff effects</h3>
+          <p>At one fixed area and shape, vary the entropy cutoff on identical samples.</p>
+          <p class="check"><strong>Check.</strong> Tabulate the paired shifts and identify any stable range for the chosen estimator. Include the raw mode count at each cutoff.</p>
+        </article>
+        <article class="project" id="task-8-4">
+          <h3><a class="task-id" href="#task-8-4" aria-label="Link to task 8.4">8.4</a> Test species additivity</h3>
+          <p>Put two independent identical free fields in a common fixed geometry and form the product state.</p>
+          <p class="check"><strong>Check.</strong> Check that the entropy across the same split doubles at the same regulator, with a one-field and tensor-product control.</p>
+        </article>
+        <article class="project" id="task-8-5">
+          <h3><a class="task-id" href="#task-8-5" aria-label="Link to task 8.5">8.5</a> Compare entropy and Newton normalizations</h3>
+          <p>Take one regulated fixed-background model with both an entropy estimate and a weak-field coupling estimate, using the same regulator and units.</p>
+          <p class="check"><strong>Check.</strong> Report S/A and 1/(4G) with separate uncertainties over two or more regulator values. State which normalizations were fitted.</p>
+        </article>
+        <article class="project" id="task-8-6">
+          <h3><a class="task-id" href="#task-8-6" aria-label="Link to task 8.6">8.6</a> Simulate a unitary information baseline</h3>
+          <p>Build a small qubit circuit that transfers one qubit per step from a system to an output register.</p>
+          <p class="check"><strong>Check.</strong> Compute output entropy and final recovery fidelity for a known initial entangled state. Compare with a circuit that discards a qubit.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-9">
+      <h2 class="group" id="track-9">Extreme regimes</h2>
+      <p>Test controlled toy models of collapse and cosmology before attempting a physical high-curvature prediction.</p>
+      <div class="tasks">
+        <article class="project" id="task-9-1">
+          <h3><a class="task-id" href="#task-9-1" aria-label="Link to task 9.1">9.1</a> Reproduce a collapse reference</h3>
+          <p>Solve the classical Oppenheimer–Snyder dust benchmark, using the analytic interior scale factor or a direct numerical integrator up to a declared regular time.</p>
+          <p class="check"><strong>Check.</strong> Compare the surface radius and collapse time with the analytic benchmark over the regular interval. Release initial conditions and error estimates.</p>
+        </article>
+        <article class="project" id="task-9-2">
+          <h3><a class="task-id" href="#task-9-2" aria-label="Link to task 9.2">9.2</a> Check sensitivity near a high-curvature cutoff</h3>
+          <p>For a single modified homogeneous evolution equation, vary the numerical step and the physical cutoff independently.</p>
+          <p class="check"><strong>Check.</strong> Report separate convergence results and determine whether a putative bounce survives timestep refinement for each cutoff.</p>
+        </article>
+        <article class="project" id="task-9-3">
+          <h3><a class="task-id" href="#task-9-3" aria-label="Link to task 9.3">9.3</a> Test initial-data dependence</h3>
+          <p>Run one homogeneous toy model from a range of smooth initial data satisfying its constraint, including perturbations of a reference solution.</p>
+          <p class="check"><strong>Check.</strong> Plot the divergence of solutions and conservation residuals over a fixed interval. Declare the interval where prediction is numerically reliable.</p>
+        </article>
+        <article class="project" id="task-9-4">
+          <h3><a class="task-id" href="#task-9-4" aria-label="Link to task 9.4">9.4</a> Build a late-time baseline</h3>
+          <p>Implement a flat ΛCDM distance calculation from its background expansion history and verify its low-redshift limit.</p>
+          <p class="check"><strong>Check.</strong> Cross-check distances against a second quadrature and reproduce one published distance benchmark for a stated parameter set.</p>
+        </article>
+        <article class="project" id="task-9-5">
+          <h3><a class="task-id" href="#task-9-5" aria-label="Link to task 9.5">9.5</a> Check a stochastic cosmology toy model</h3>
+          <p>Simulate one explicit zero-mean stochastic perturbation law and a fixed-amplitude null case on the same redshift grid.</p>
+          <p class="check"><strong>Check.</strong> Verify programmed means and covariances across fixed seeds, then quantify the change in a distance statistic before any data fit.</p>
+        </article>
+        <article class="project" id="task-9-6">
+          <h3><a class="task-id" href="#task-9-6" aria-label="Link to task 9.6">9.6</a> Count independent ultraviolet inputs</h3>
+          <p>Write the first two terms of a specified toy observable at two regulators and calibrate the same couplings against two reference measurements.</p>
+          <p class="check"><strong>Check.</strong> Predict an unused observable at each regulator and report sensitivity to regulator choice and any new input introduced.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="track" aria-labelledby="track-10">
+      <h2 class="group" id="track-10">A decisive prediction</h2>
+      <p>Prepare a measurable comparison with competing models and fixed rules for success and exclusion.</p>
+      <div class="tasks">
+        <article class="project" id="task-10-1">
+          <h3><a class="task-id" href="#task-10-1" aria-label="Link to task 10.1">10.1</a> Build a benchmark data manifest</h3>
+          <p>Select one open public measurement relevant to a candidate effect. Record the source URL, version, units, columns, covariance and selection rules.</p>
+          <p class="check"><strong>Check.</strong> Provide a loader that checks the expected record count and covariance dimensions and verifies one published summary value.</p>
+        </article>
+        <article class="project" id="task-10-2">
+          <h3><a class="task-id" href="#task-10-2" aria-label="Link to task 10.2">10.2</a> Reproduce the baseline fit</h3>
+          <p>Fit one specified conventional model to the public benchmark using the documented data cuts and uncertainty model.</p>
+          <p class="check"><strong>Check.</strong> Match one published summary within a predeclared tolerance or publish the discrepancy with a minimal reproduction.</p>
+        </article>
+        <article class="project" id="task-10-3">
+          <h3><a class="task-id" href="#task-10-3" aria-label="Link to task 10.3">10.3</a> Define one observable and competitor</h3>
+          <p>Write a prediction for one statistic under a specific candidate model and under a named alternative. State the valid domain and every fitted parameter.</p>
+          <p class="check"><strong>Check.</strong> Publish both numerical predictions on one fixed synthetic fixture and check that independent implementations agree within a declared tolerance.</p>
+        </article>
+        <article class="project" id="task-10-4">
+          <h3><a class="task-id" href="#task-10-4" aria-label="Link to task 10.4">10.4</a> Measure detection power</h3>
+          <p>Inject several known effect sizes into synthetic data from the baseline, including a zero-effect control, then run the same detection rule blindly.</p>
+          <p class="check"><strong>Check.</strong> Report estimated false-positive rates and power with uncertainty at each effect size. Compare with the declared threshold.</p>
+        </article>
+        <article class="project" id="task-10-5">
+          <h3><a class="task-id" href="#task-10-5" aria-label="Link to task 10.5">10.5</a> Freeze an exclusion rule</h3>
+          <p>Draft a preregistration specifying the statistic, selection rules, noise model, nuisance ranges and exclusion threshold.</p>
+          <p class="check"><strong>Check.</strong> Dry-run the rule on a synthetic pass case and a synthetic exclusion case. Record the software version and data split before scoring held-out data.</p>
+        </article>
+        <article class="project" id="task-10-6">
+          <h3><a class="task-id" href="#task-10-6" aria-label="Link to task 10.6">10.6</a> Make a replication package</h3>
+          <p>Package a frozen data manifest, environment, command and expected results for the selected comparison.</p>
+          <p class="check"><strong>Check.</strong> Have an independent runner reproduce the outcome from a clean checkout and document differences, even when the comparison disfavors the candidate.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">Research program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>
