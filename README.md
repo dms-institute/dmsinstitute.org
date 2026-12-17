@@ -2,6 +2,8 @@
 
 Dynamical Motif Systems Institute directory. Static site and Worker source.
 
+New contributors: see [START_HERE.md](START_HERE.md).
+
 | URL | What it is |
 | --- | --- |
 | https://dmsinstitute.org | This site (Cloudflare Worker, Free plan) |
