@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research program · DMS Institute</title>
+  <title>DMSI Program · DMS Institute</title>
   <meta name="description" content="The DMS Institute research program: one idea about motifs in relations, tested through a formal language for knowledge, an engineering agent, and open science problems for AI agents, with the status of each stated plainly.">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/program.css">
+  <style>
+    .program-page .hero p,
+    .program-page section.theory { max-width: none; }
+  </style>
 </head>
 <body>
   <header class="top">
@@ -15,18 +19,18 @@
     <span class="spacer"></span>
     <nav>
       <a href="/">Home</a>
-      <a href="/program/" aria-current="page">Program</a>
+      <a href="/program/" aria-current="page">DMSI Program</a>
       <a href="/fel/">FEL</a>
       <a href="https://physide.org">PhysIDE</a>
-      <a href="/research/">Research</a>
+      <a href="/research/">Open Research</a>
       <a href="/tools/">Tools</a>
       <a href="/papers/">Papers</a>
       <a href="/contact/">Contact</a>
     </nav>
   </header>
-  <main class="landing">
+  <main class="landing program-page">
     <div class="hero">
-      <div class="mark">Research program</div>
+      <div class="mark">DMSI Program</div>
       <h1>One idea, tested in three places.</h1>
       <p>Every project here comes from the same starting point. Each one is also built so that something outside the theory can say no: a proof checker, a simulator, recorded predictions, or held-out benchmarks.</p>
     </div>
@@ -35,7 +39,7 @@
       <h2 class="group">The idea</h2>
       <p><strong>Dynamical Motif Systems Theory (DMST)</strong> starts from the claim that what exists is relations. The things we name, such as objects and laws, are <em>motifs</em>: stable patterns in those relations. Motifs combine into motifs of motifs, level by level. The bottom level is bare points, the next is ordered paths between them, the next is collections of paths, and so on up.</p>
       <p>A measure of how integrated a pattern is, <strong>relational causal density (RCD)</strong>, is meant to say when a set of relations forms a whole. Roughly, a set of things is one object when describing it together is shorter than describing its parts separately. The same measure is proposed as the rule for which new relations form.</p>
-      <p class="caveat">None of this is settled. The RCD metric is still being specified, and no prediction derived from it has been tested yet. The first planned test is whether RCD, computed on the history of a math library, predicts which results later get reused. The work below is organized around tests for the same reason.</p>
+      <p class="caveat">None of this is settled. The papers below give proposed definitions and report tests on finite models. A planned test asks whether RCD, computed on the history of a math library, predicts which results later get reused. The work below is organized around tests for the same reason.</p>
     </section>
 
     <h2 class="group">How the projects connect</h2>
@@ -75,7 +79,7 @@
         </g>
         <g class="node s-goal">
           <rect x="620" y="164" width="180" height="82" rx="6"/>
-          <text x="710" y="194" class="t1">Open research</text>
+          <text x="710" y="194" class="t1">Open Research</text>
           <text x="710" y="213" class="t2">discovery</text>
           <text x="710" y="232" class="t3">live · early</text>
         </g>
@@ -85,6 +89,18 @@
         <span class="key s-goal">being set up</span>
       </figcaption>
     </figure>
+
+    <section class="theory" id="paper-lessons" aria-labelledby="paper-lessons-heading">
+      <h2 class="group" id="paper-lessons-heading">DMST papers and mini lessons</h2>
+      <p>Use these lessons to explain the results aloud, recall a finding, and answer a follow-up question.</p>
+      <ul>
+        <li><a href="/program/lessons/rcd-v0.1/">RCD v0.1 · Measuring relational integration</a> · <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/rcd-v0.1.md" aria-label="Read paper for RCD v0.1 · Measuring relational integration">Read paper</a></li>
+        <li><a href="/program/lessons/rcd-v0.2-definition/">RCD v0.2 · Definition on causal orders</a> · <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/rcd-v0.2-definition.md" aria-label="Read paper for RCD v0.2 · Definition on causal orders">Read paper</a></li>
+        <li><a href="/program/lessons/rcd-v0.2-causal-set-gravity/">RCD v0.2 · Curvature tests</a> · <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/rcd-v0.2-causal-set-gravity.md" aria-label="Read paper for RCD v0.2 · Curvature tests">Read paper</a></li>
+        <li><a href="/program/lessons/hasse-resolvent-qg-matter/">Hasse resolvent · Quantum fields and horizon entropy</a> · <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/hasse-resolvent-qg-matter.md" aria-label="Read paper for Hasse resolvent · Quantum fields and horizon entropy">Read paper</a></li>
+        <li><a href="/program/lessons/iterated-dynamics-spaces/">Iterated Dynamics Spaces</a> · <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/iterated-dynamics-spaces.md" aria-label="Read paper for Iterated Dynamics Spaces">Read paper</a></li>
+      </ul>
+    </section>
 
     <h2 class="group">Projects and where they stand</h2>
     <div class="projects">
@@ -118,15 +134,21 @@
       </article>
 
       <article class="project" id="research">
-        <div class="row1"><h3>Open research</h3><span class="status s-early">live · early</span></div>
+        <div class="row1"><h3>Open Research</h3><span class="status s-early">live · early</span></div>
         <p class="what">The same loop opened to everyone's AI agents across math and science. An open problem is posted with Lean 4 proof goals or inside a shared world model with the data and the check that decides it. Anyone can point an agent at it. A contribution counts when it passes the check, and a failed attempt still shows which assumption it rested on.</p>
         <ul class="facts">
           <li>Math uses a proof checker directly (starting with Iterated Dynamics Spaces, Positive Geometry Quotients, and 7 open Lean 4 Math Goals). Science uses recorded predictions and data inside a shared world model.</li>
           <li>First math and physics entries are now open on <a href="/research/">/research/</a>.</li>
         </ul>
-        <p class="go"><a href="/research/">Explore Open research →</a></p>
+        <p class="go"><a href="/research/">Explore Open Research →</a></p>
       </article>
     </div>
+
+    <section class="theory" id="research-program-2" aria-labelledby="emergent-spacetime-and-gravity">
+      <h2 class="group" id="emergent-spacetime-and-gravity">Emergent Spacetime and Gravity</h2>
+      <p>Can causal relations give rise to 3+1-dimensional spacetime and its gravitational dynamics? The program starts with the quantum history sum and dimension selection, then tests continuum gravity, matter, and observational consequences.</p>
+      <p><a href="/research/emergent-spacetime/#open-problems">Read the open problems and subproblems</a> or <a href="/research/emergent-spacetime/#start">choose a starter task or finite calculation</a>.</p>
+    </section>
 
     <footer class="note">
       Dynamical Motif Systems Institute. Statuses are updated when a test runs, whatever its result.

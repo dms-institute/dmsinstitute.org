@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A decisive prediction · Open Research · DMS Institute</title>
+  <meta name="description" content="Prepare a measurable comparison with competing models and fixed rules for success and exclusion.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/predictions/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>A decisive prediction</h1>
+      <p>Prepare a measurable comparison with competing models and fixed rules for success and exclusion.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-10-1">
+          <summary>10.1 Build a benchmark data manifest</summary>
+          <section class="work-item" id="task-10-1-a">
+            <h4><a class="task-id" href="#task-10-1-a" aria-label="Link to task 10.1a">10.1a</a> Validate a tiny measurement manifest</h4>
+            <p>Use synthetic rows (z,D,σ)=(0.1,0.11,0.02),(0.2,0.19,0.02),(0.3,0.31,0.03), and units c/H₀=1 for D. Write a CSV and JSON sidecar with an explicit synthetic-data label and SHA-256.</p>
+            <p class="check"><strong>Check.</strong> The loader verifies row count, columns, positive σ and matching hash. Modify one value to exercise rejection.</p>
+          </section>
+          <section class="work-item" id="task-10-1-b">
+            <h4><a class="task-id" href="#task-10-1-b" aria-label="Link to task 10.1b">10.1b</a> Validate a correlated covariance fixture</h4>
+            <p>For the same rows use diagonal covariance (0.0004,0.0004,0.0009) and symmetric off-diagonal covariance 0.0001 only between the first two rows.</p>
+            <p class="check"><strong>Check.</strong> Check shape, symmetry and positive definiteness. Make one diagonal negative and verify validation rejects it.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Select one open public measurement relevant to a candidate effect. Record the source URL, version, units, columns, covariance and selection rules.</p>
+            <p class="check"><strong>Check.</strong> Provide a loader that checks the expected record count and covariance dimensions and verifies one published summary value.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-10-2">
+          <summary>10.2 Reproduce the baseline fit</summary>
+          <section class="work-item" id="task-10-2-a">
+            <h4><a class="task-id" href="#task-10-2-a" aria-label="Link to task 10.2a">10.2a</a> Fit a fixed baseline analytically</h4>
+            <p>For synthetic x=(1,2,3), y=(2,4,7), common σ=1, fit y=ax through the origin.</p>
+            <p class="check"><strong>Check.</strong> Derive normal equations and verify a=31/14.</p>
+          </section>
+          <section class="work-item" id="task-10-2-b">
+            <h4><a class="task-id" href="#task-10-2-b" aria-label="Link to task 10.2b">10.2b</a> Cross-check fit and score</h4>
+            <p>Use the same fixture and fit a by QR or a numerical least-squares solver. Calculate χ² and compare with the fixed alternative a=2.</p>
+            <p class="check"><strong>Check.</strong> Verify the fit matches 31/14 and reduces χ² by 9/14. No public data claim follows from this fixture.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Fit one specified conventional model to the public benchmark using the documented data cuts and uncertainty model.</p>
+            <p class="check"><strong>Check.</strong> Match one published summary within a predeclared tolerance or publish the discrepancy with a minimal reproduction.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-10-3">
+          <summary>10.3 Define one observable and competitor</summary>
+          <section class="work-item" id="task-10-3-a">
+            <h4><a class="task-id" href="#task-10-3-a" aria-label="Link to task 10.3a">10.3a</a> Publish two specific synthetic predictions</h4>
+            <p>For x=1,2,3 compare baseline y=x and alternative y=x+0.1x². Define statistic as the mean paired difference.</p>
+            <p class="check"><strong>Check.</strong> Verify the statistic equals 7/15 and publish both triples with a reusable signature for the calculation.</p>
+          </section>
+          <section class="work-item" id="task-10-3-b">
+            <h4><a class="task-id" href="#task-10-3-b" aria-label="Link to task 10.3b">10.3b</a> Test discrimination with a fixed noise model</h4>
+            <p>For the same prediction vectors use independent σ=0.2 on each alternative prediction and evaluate χ² relative to baseline.</p>
+            <p class="check"><strong>Check.</strong> Verify χ²=24.5 and that identical predicted vectors give χ²=0. This checks the scoring fixture only.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Write a prediction for one statistic under a specific candidate model and under a named alternative. State the valid domain and every fitted parameter.</p>
+            <p class="check"><strong>Check.</strong> Publish both numerical predictions on one fixed synthetic fixture and check that independent implementations agree within a declared tolerance.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-10-4">
+          <summary>10.4 Measure detection power</summary>
+          <section class="work-item" id="task-10-4-a">
+            <h4><a class="task-id" href="#task-10-4-a" aria-label="Link to task 10.4a">10.4a</a> Measure the false-positive rate</h4>
+            <p>Use NumPy default_rng(123).standard_normal(10000). Reject the zero-mean baseline when x&gt;1.645.</p>
+            <p class="check"><strong>Check.</strong> Verify measured rate within 0.01 of 0.05 and report a binomial uncertainty estimate.</p>
+          </section>
+          <section class="work-item" id="task-10-4-b">
+            <h4><a class="task-id" href="#task-10-4-b" aria-label="Link to task 10.4b">10.4b</a> Measure power at two injected effects</h4>
+            <p>Use the same normal draws shifted by 0.5 and 1.5 and the same threshold 1.645.</p>
+            <p class="check"><strong>Check.</strong> Compare both rates against 1−Φ(1.645−μ) to within 0.02. Check that power rises with effect size.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Inject several known effect sizes into synthetic data from the baseline, including a zero-effect control, then run the same detection rule blindly.</p>
+            <p class="check"><strong>Check.</strong> Report estimated false-positive rates and power with uncertainty at each effect size. Compare with the declared threshold.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-10-5">
+          <summary>10.5 Freeze an exclusion rule</summary>
+          <section class="work-item" id="task-10-5-a">
+            <h4><a class="task-id" href="#task-10-5-a" aria-label="Link to task 10.5a">10.5a</a> Write and test a fixed exclusion rule</h4>
+            <p>Given x and σ=1, exclude candidate μ=0 when x&gt;1.645. Encode the rule and the strict inequality in JSON.</p>
+            <p class="check"><strong>Check.</strong> Verify x=0.9,1.645,2.0 produce retain, retain, exclude respectively.</p>
+          </section>
+          <section class="work-item" id="task-10-5-b">
+            <h4><a class="task-id" href="#task-10-5-b" aria-label="Link to task 10.5b">10.5b</a> Implement a bounded nuisance control</h4>
+            <p>For nuisance offset b∈[0,0.3], exclude only if x−b&gt;1.645 for every b in the interval.</p>
+            <p class="check"><strong>Check.</strong> Derive the worst-case b and verify outcomes for x=1.8 and 2.0 differ.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Draft a preregistration specifying the statistic, selection rules, noise model, nuisance ranges and exclusion threshold.</p>
+            <p class="check"><strong>Check.</strong> Dry-run the rule on a synthetic pass case and a synthetic exclusion case. Record the software version and data split before scoring held-out data.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-10-6">
+          <summary>10.6 Make a replication package</summary>
+          <section class="work-item" id="task-10-6-a">
+            <h4><a class="task-id" href="#task-10-6-a" aria-label="Link to task 10.6a">10.6a</a> Make one portable run command</h4>
+            <p>Use x=(1,2,3) and y=(2,4,7). Compute the slope as Fraction(sum(xᵢyᵢ), sum(xᵢ²)) using the Python standard library. Put input data and expected exact slope 31/14 in a minimal folder with a Python command.</p>
+            <p class="check"><strong>Check.</strong> Run from an empty working directory using only files in the folder. Emit a nonzero exit status when a fixture value is deliberately changed.</p>
+          </section>
+          <section class="work-item" id="task-10-6-b">
+            <h4><a class="task-id" href="#task-10-6-b" aria-label="Link to task 10.6b">10.6b</a> Produce a replication handoff</h4>
+            <p>Package the same three-point fit with its command, Python version, SHA-256 of fixture data and machine-readable expected result.</p>
+            <p class="check"><strong>Check.</strong> Verify the archive extracts and the command runs from a fresh temporary directory. Record that independent replication is pending until a separate runner reports.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Package a frozen data manifest, environment, command and expected results for the selected comparison.</p>
+            <p class="check"><strong>Check.</strong> Have an independent runner reproduce the outcome from a clean checkout and document differences, even when the comparison disfavors the candidate.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

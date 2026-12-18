@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergent 3+1-dimensional spacetime · Open Research · DMS Institute</title>
+  <meta name="description" content="Test whether the dynamics can select extended Lorentzian geometry without a dimension prior.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/dimension/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Emergent 3+1-dimensional spacetime</h1>
+      <p>Test whether the dynamics can select extended Lorentzian geometry without a dimension prior.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-2-1">
+          <summary>2.1 Audit the sampler against exact probabilities</summary>
+          <section class="work-item" id="task-2-1-a">
+            <h4><a class="task-id" href="#task-2-1-a" aria-label="Link to task 2.1a">2.1a</a> Build the exact sampler matrix</h4>
+            <p>Use all 19 labelled three-event strict partial orders. Propose toggling one of the six ordered pairs uniformly; reject invalid relations. Accept valid moves with min(1,2^(Lnew−Lold)), where L is cover count.</p>
+            <p class="check"><strong>Check.</strong> Output the 19×19 transition matrix with state ordering. Verify nonnegative entries, row sums one and graph connectivity.</p>
+          </section>
+          <section class="work-item" id="task-2-1-b">
+            <h4><a class="task-id" href="#task-2-1-b" aria-label="Link to task 2.1b">2.1b</a> Audit the matrix independently</h4>
+            <p>Use the same rule and state space in 2.1a. Reconstruct transition probabilities by comparing pairs of relations, rather than iterating proposals.</p>
+            <p class="check"><strong>Check.</strong> Verify detailed balance with π proportional to 2^L and confirm stationarity exactly with rational numbers.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>With an explicit state-space convention and fixed trial action, enumerate orders through four or five events. Compute the transition matrix of the proposed Monte Carlo moves, including rejections.</p>
+            <p class="check"><strong>Check.</strong> Check row normalization, detailed balance against exact weights, and connectivity of the transition graph. Report any disconnected classes.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-2-2">
+          <summary>2.2 Build a dimension reference set</summary>
+          <section class="work-item" id="task-2-2-a">
+            <h4><a class="task-id" href="#task-2-2-a" aria-label="Link to task 2.2a">2.2a</a> Generate fixed flat references</h4>
+            <p>Use one NumPy default_rng(2026) for total dimensions d=2,3,4 in that order. Draw points one at a time from [−1,1]ᵈ and accept when ||x|| ≤ 1−|t|. Retain 60 per dimension. Event i precedes j when tⱼ−tᵢ &gt; ||xⱼ−xᵢ||.</p>
+            <p class="check"><strong>Check.</strong> Save positions and causal matrices. Assert transitivity and abs(t) ≤ 1 for every event.</p>
+          </section>
+          <section class="work-item" id="task-2-2-b">
+            <h4><a class="task-id" href="#task-2-2-b" aria-label="Link to task 2.2b">2.2b</a> Measure two simple order statistics</h4>
+            <p>Use a chain of 12 events and a complete three-layer order with four events per layer. Define height as the maximum event count on a chain and ordering fraction as comparable pairs divided by 66.</p>
+            <p class="check"><strong>Check.</strong> Verify heights 12 and 3, and fractions 1 and 48/66.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Generate small causal diamonds from flat 1+1D, 2+1D and 3+1D spacetime, alongside same-size chains and three-layer orders.</p>
+            <p class="check"><strong>Check.</strong> Release fixed seeds and compare ordering fraction and longest-chain scaling. Report which pairs each statistic confuses.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-2-3">
+          <summary>2.3 Construct a layered false positive</summary>
+          <section class="work-item" id="task-2-3-a">
+            <h4><a class="task-id" href="#task-2-3-a" aria-label="Link to task 2.3a">2.3a</a> Construct equal ordering fractions</h4>
+            <p>On four events compare a three-event chain plus an isolate and a three-leaf star whose root precedes every leaf.</p>
+            <p class="check"><strong>Check.</strong> Calculate ordering fraction 1/2 for both and distinct heights 3 and 2.</p>
+          </section>
+          <section class="work-item" id="task-2-3-b">
+            <h4><a class="task-id" href="#task-2-3-b" aria-label="Link to task 2.3b">2.3b</a> Find a second distinguishing statistic</h4>
+            <p>Use those two four-event orders. Count comparable pairs with an empty open interval.</p>
+            <p class="check"><strong>Check.</strong> Verify two such pairs for the chain plus isolate and three for the star. Check the counts after reversing the orders.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Tune a layered DAG so its ordering fraction agrees with that of a 3+1D reference sample.</p>
+            <p class="check"><strong>Check.</strong> Show agreement on ordering fraction and test whether height or interval abundances separate them on held-out seeds.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-2-4">
+          <summary>2.4 Reproduce the resolvent trace degeneracy</summary>
+          <section class="work-item" id="task-2-4-a">
+            <h4><a class="task-id" href="#task-2-4-a" aria-label="Link to task 2.4a">2.4a</a> Derive the two-layer trace formula</h4>
+            <p>For a two-layer link matrix with upper-right block B, take G=L and W=Pos(i(G−Gᵀ)). Compare the eigenvalues with the singular values of B.</p>
+            <p class="check"><strong>Check.</strong> Show the nonzero eigenvalues before taking the positive part are ±σ and Tr W is the sum of σ.</p>
+          </section>
+          <section class="work-item" id="task-2-4-b">
+            <h4><a class="task-id" href="#task-2-4-b" aria-label="Link to task 2.4b">2.4b</a> Verify a trace collision</h4>
+            <p>Use B=I₄ and B=J₄, the all-ones matrix. Construct i(G−Gᵀ) for both, with G=L.</p>
+            <p class="check"><strong>Check.</strong> Check positive traces are both 4 to 10⁻¹² while link counts are 4 and 16.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For two layers of equal size, construct binary link matrices as block diagonals of all-ones blocks and evaluate the positive-spectrum trace of the Hasse resolvent commutator.</p>
+            <p class="check"><strong>Check.</strong> Derive the trace from the singular values of the blocks. Verify that a matching and a complete bipartite order have equal trace and unequal link counts.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-2-5">
+          <summary>2.5 Count the competing orders</summary>
+          <section class="work-item" id="task-2-5-a">
+            <h4><a class="task-id" href="#task-2-5-a" aria-label="Link to task 2.5a">2.5a</a> Count matching multiplicity</h4>
+            <p>Fix two labelled layers of size n. Count perfect matchings and complete bipartite graphs on those fixed layers.</p>
+            <p class="check"><strong>Check.</strong> Give a bijection for n! matchings and one complete graph. State why this is a count for fixed labelled layers.</p>
+          </section>
+          <section class="work-item" id="task-2-5-b">
+            <h4><a class="task-id" href="#task-2-5-b" aria-label="Link to task 2.5b">2.5b</a> Enumerate the n=3 controls</h4>
+            <p>Enumerate all 512 binary 3×3 matrices. Mark matchings by row and column sums equal to one, and complete graphs by all entries equal to one.</p>
+            <p class="check"><strong>Check.</strong> Verify counts 6 and 1. Under unit per-order weights verify aggregate ratio 6:1.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For a stated measure on labelled two-layer orders with n events on each layer, compute the multiplicity of perfect matchings and of the complete bipartite order.</p>
+            <p class="check"><strong>Check.</strong> Derive both counts and calculate their aggregate weight ratio under any equal-per-order weight. Cross-check by enumerating n up to three.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-2-6">
+          <summary>2.6 Check mixing at two sizes</summary>
+          <section class="work-item" id="task-2-6-a">
+            <h4><a class="task-id" href="#task-2-6-a" aria-label="Link to task 2.6a">2.6a</a> Run a small mixing diagnostic</h4>
+            <p>Use the sampler in 2.1a at n=3 and n=4. For each n run 2,000 proposals from the antichain with NumPy default_rng(41) and from the chain 0&lt;1&lt;…&lt;n−1 with default_rng(42). Record L after each proposal, repeating the state when rejected.</p>
+            <p class="check"><strong>Check.</strong> Deliver four traces and first- and second-half means. Report the number of distinct labelled orders visited in each run.</p>
+          </section>
+          <section class="work-item" id="task-2-6-b">
+            <h4><a class="task-id" href="#task-2-6-b" aria-label="Link to task 2.6b">2.6b</a> Measure an exact mixing benchmark</h4>
+            <p>Use the n=3 matrix in 2.1a. Evolve point masses at the antichain and a total order by matrix multiplication for 30 steps.</p>
+            <p class="check"><strong>Check.</strong> Give total variation distance to the exact stationary distribution at steps 0, 5, 15 and 30 for each start. Verify distance never increases.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For one documented action and reversible proposal, start chains from a layered order, a chain and a flat sprinkling. Record time series of height, interval abundances and action.</p>
+            <p class="check"><strong>Check.</strong> Report between-start agreement, autocorrelation and observed transitions at two small sizes. Flag separated chains as inconclusive for equilibrium.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

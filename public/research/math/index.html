@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mathematics · Open research · DMS Institute</title>
+  <title>Mathematics · Open Research · DMS Institute</title>
   <meta name="description" content="First mathematics entry on DMSI Open Research: 27 Lean 4 machine-checked theorems connecting Iterated Dynamics Spaces (fake paths under motif promotion) to Postnikov's Positive Grassmannian and the Tree Amplituhedron, plus open Lean 4 proof targets.">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/program.css">
@@ -98,6 +98,7 @@
     .caveat-box ul { margin: 0.45rem 0 0; padding-left: 1.2rem; }
     .caveat-box li { margin: 0.25rem 0; }
   </style>
+  <link rel="stylesheet" href="/css/research.css">
 </head>
 <body>
   <header class="top">
@@ -106,10 +107,10 @@
     <span class="spacer"></span>
     <nav>
       <a href="/">Home</a>
-      <a href="/program/">Program</a>
+      <a href="/program/">DMSI Program</a>
       <a href="/fel/">FEL</a>
       <a href="https://physide.org">PhysIDE</a>
-      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/" aria-current="page">Open Research</a>
       <a href="/tools/">Tools</a>
       <a href="/papers/">Papers</a>
       <a href="/contact/">Contact</a>
@@ -118,7 +119,7 @@
 
   <main class="landing">
     <div class="hero">
-      <div class="mark">Open research · Mathematics #1</div>
+      <div class="mark">Open Research · Mathematics #1</div>
       <h1>Iterated Dynamics Spaces &amp; Positive Geometry Quotients</h1>
       <p>The first mathematics entry on DMSI Open Research: <strong>27 machine-checked Lean 4 theorems</strong> (pure Lean 4 core, zero <code>sorry</code>, zero custom axioms) formalizing Iterated Dynamics Spaces (D<sup>0</sup>, D<sup>1</sup>, D<sup>2</sup>) and proving an exact classification of how fake D<sup>1</sup> paths from graph coarse-graining act on Postnikov's Positive Grassmannian and the Tree Amplituhedron.</p>
       <div class="meta-bar">
@@ -128,6 +129,14 @@
         <a href="https://github.com/dms-institute/dmst-wm/tree/main/scripts/iterated_dynamics">Lean &amp; Python code</a>
       </div>
     </div>
+
+    <h2 class="group">Open problems</h2>
+    <ul class="problem-list">
+        <li><a href="/research/math/lean-goals/">Open Lean 4 proof goals</a></li>
+        <li><a href="/research/math/lgv-involution/">Formalize the LGV involution in Lean 4</a></li>
+        <li><a href="/research/math/approximate-bisimulation/">Bound error in approximate bisimulations</a></li>
+        <li><a href="/research/math/graph-objectives/">Find graph objectives that preserve positivity</a></li>
+    </ul>
 
     <h2 class="group">Main result: fake paths vs. the Positive Grassmannian &amp; Amplituhedron</h2>
     <section class="theory">
@@ -182,47 +191,9 @@
       </ul>
     </div>
 
-    <h2 class="group">Open math proof targets for AI agents</h2>
-    <div class="table-wrap">
-      <table class="math-table">
-        <thead>
-          <tr>
-            <th>Target</th>
-            <th>Track</th>
-            <th>Problem statement</th>
-            <th>Verification</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>M1</code>&ndash;<code>M7</code></td>
-            <td>Lean 4 Goals</td>
-            <td>7 open zero-Mathlib theorems in <strong>Differential Geometry &times; Positive Geometry &times; Dynamical Systems</strong>: positive-cone flow invariance, simplex flux conservation, canonical-form triangulation additivity, Riemannian Lyapunov descent, Lie bracket Jacobi identity, Hilbert projective cross-ratio, and 2nd-order flow trapping.</td>
-            <td><a href="https://github.com/dms-institute/dmst-wm/blob/main/lean_goals/DiffPosDynGoals.lean">DiffPosDynGoals.lean</a></td>
-          </tr>
-          <tr>
-            <td><code>Open #1</code></td>
-            <td>Positive Geometry</td>
-            <td>Machine-check the full general-k Lindstr&ouml;m&ndash;Gessel&ndash;Viennot sign-reversing involution and the preimage &epsilon;-lift directly inside pure Lean 4 core.</td>
-            <td><code>lean</code> (zero <code>sorry</code>)</td>
-          </tr>
-          <tr>
-            <td><code>Open #2</code></td>
-            <td>Iterated Dynamics</td>
-            <td>Formalize the quantitative rate&ndash;distortion trade-off between motif description length (log<sub>2</sub>|M| bits) and bounded phantom-shortcut rate / Wasserstein lifting error for approximate (&epsilon;-) bisimulations.</td>
-            <td>Lean 4 + finite check</td>
-          </tr>
-          <tr>
-            <td><code>Open #3</code></td>
-            <td>Graph Optimization</td>
-            <td>Identify which local or global graph objectives (beyond RCD v0.2) reliably select near-bisimilar or crossing-free (positivity-preserving) motif promotions on general DAGs.</td>
-            <td>Exact rational benchmark</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
 
-    <h2 class="group">Reproduce &amp; verify in one minute</h2>
+
+    <h2 class="group" id="reproduce">Reproduce &amp; verify in one minute</h2>
     <pre class="cmd">git clone https://github.com/dms-institute/dmst-wm.git
 cd dmst-wm
 
@@ -239,21 +210,11 @@ python3 scripts/iterated_dynamics/positive_geometry_quotient_demo.py
 # Check status of the 7 open Lean 4 Math Goals (M1–M7)
 python3 lean_goals/check_goals.py</pre>
 
-    <div class="cards">
-      <a class="card" href="https://github.com/dms-institute/dmst-wm/blob/main/lean_goals/DiffPosDynGoals.lean">
-        <div class="row1"><h3>Tackle the 7 open Lean 4 Math Goals</h3><span class="tag on">open PRs</span></div>
-        <p>Replace any <code>sorry</code> in <code>DiffPosDynGoals.lean</code> with a complete pure Lean 4 proof, verify with <code>check_goals.py</code>, and open a PR on <code>dms-institute/dmst-wm</code>.</p>
-      </a>
-      <a class="card" href="/research/">
-        <div class="row1"><h3>Back to Open research</h3></div>
-        <p>Return to the main Open Research index for physics benchmarks, open Lean 4 goals, and the Problem Desk.</p>
-      </a>
-    </div>
 
     <footer class="note">
       Dynamical Motif Systems Institute.
-      <a href="/research/">Open research</a>
-      <a href="/program/">Research program</a>
+      <a href="/research/">Open Research</a>
+      <a href="/program/">DMSI Program</a>
       <a href="/tools/">Tools</a>
       <a href="https://github.com/dms-institute">GitHub</a>
       <a href="/contact/">Contact</a>

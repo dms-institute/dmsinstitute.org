@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recover long-distance gravity · Open Research · DMS Institute</title>
+  <meta name="description" content="Probe a candidate effective description for Einstein dynamics, tensor modes and universal coupling.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/long-distance-gravity/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Recover long-distance gravity</h1>
+      <p>Probe a candidate effective description for Einstein dynamics, tensor modes and universal coupling.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-5-1">
+          <summary>5.1 Recover the Newtonian benchmark</summary>
+          <section class="work-item" id="task-5-1-a">
+            <h4><a class="task-id" href="#task-5-1-a" aria-label="Link to task 5.1a">5.1a</a> Compute a spherical reference field</h4>
+            <p>For radial density ρ(r)=1 inside r≤1 and zero outside, set G=1 and use a(r)=−M(&lt;r)/r².</p>
+            <p class="check"><strong>Check.</strong> Verify a(1/2)=−2π/3 and a(2)=−π/3 from the enclosed-mass integral.</p>
+          </section>
+          <section class="work-item" id="task-5-1-b">
+            <h4><a class="task-id" href="#task-5-1-b" aria-label="Link to task 5.1b">5.1b</a> Discretize the enclosed-mass integral</h4>
+            <p>For the uniform sphere in 5.1a, approximate the integral at r=1/2 with 16,32,64 midpoint cells.</p>
+            <p class="check"><strong>Check.</strong> Check error decreases by a factor of four when spacing halves. Use the analytic acceleration as the reference.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Solve the linear Poisson equation for a Gaussian spherical density on a grid and compare the radial acceleration with the enclosed-mass formula.</p>
+            <p class="check"><strong>Check.</strong> Publish the relative error away from the origin at three grid spacings. Document the boundary treatment and total mass.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-5-2">
+          <summary>5.2 Verify the tensor projector</summary>
+          <section class="work-item" id="task-5-2-a">
+            <h4><a class="task-id" href="#task-5-2-a" aria-label="Link to task 5.2a">5.2a</a> Construct an axis-aligned TT projection</h4>
+            <p>For k=(0,0,1), write the linear map T→PTP−P tr(PT)/2, where P=I−kkᵀ.</p>
+            <p class="check"><strong>Check.</strong> Verify its rank is two on the six-dimensional symmetric basis and the projected tensor has zero trace and zero z row.</p>
+          </section>
+          <section class="work-item" id="task-5-2-b">
+            <h4><a class="task-id" href="#task-5-2-b" aria-label="Link to task 5.2b">5.2b</a> Test the same projection off axis</h4>
+            <p>For k=(1,2,3)/√14 apply the projection to the symmetric matrix [[1,2,3],[2,0,1],[3,1,4]] and to kkᵀ.</p>
+            <p class="check"><strong>Check.</strong> Check idempotence, transversality and tracelessness within 10⁻¹², and verify kkᵀ is removed.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For nonzero spatial wavevectors along an axis and off axis, construct the three-dimensional transverse-traceless projector on symmetric tensors.</p>
+            <p class="check"><strong>Check.</strong> Check rank two, idempotence, transversality and zero trace, and test that a longitudinal perturbation is removed.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-5-3">
+          <summary>5.3 Measure the free tensor dispersion</summary>
+          <section class="work-item" id="task-5-3-a">
+            <h4><a class="task-id" href="#task-5-3-a" aria-label="Link to task 5.3a">5.3a</a> Find poles of a reference kernel</h4>
+            <p>Use K(ω,k)=ω²−k² for k=1,2. Solve K=0 for positive frequencies and compute residue 1/(∂K/∂ω).</p>
+            <p class="check"><strong>Check.</strong> Verify phase speed 1 and positive residues 1/2 and 1/4.</p>
+          </section>
+          <section class="work-item" id="task-5-3-b">
+            <h4><a class="task-id" href="#task-5-3-b" aria-label="Link to task 5.3b">5.3b</a> Measure grid dispersion error</h4>
+            <p>Use Kₕ=ω²−[2sin(kh/2)/h]² for k=1,2 and h=1/4,1/8,1/16.</p>
+            <p class="check"><strong>Check.</strong> Verify the positive poles approach the continuum benchmark in 5.3a and that halving h reduces error by about four.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Using one explicit quadratic candidate tensor kernel, find its low-frequency pole for two wavelengths at fixed regulator and repeat with refinement.</p>
+            <p class="check"><strong>Check.</strong> Report the phase velocity, convergence and pole residue sign. State the searched frequency window and any extra roots found there.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-5-4">
+          <summary>5.4 Separate background and kinetic response</summary>
+          <section class="work-item" id="task-5-4-a">
+            <h4><a class="task-id" href="#task-5-4-a" aria-label="Link to task 5.4a">5.4a</a> Derive a free shear scaling check</h4>
+            <p>For q(t)=A cos(ωt) on a full period take the time average of q̇²/2. Also use the control q(t)=A.</p>
+            <p class="check"><strong>Check.</strong> Check the dynamic value A²ω²/4, static value zero, and the factor of four when amplitude doubles.</p>
+          </section>
+          <section class="work-item" id="task-5-4-b">
+            <h4><a class="task-id" href="#task-5-4-b" aria-label="Link to task 5.4b">5.4b</a> Recover the kinetic coefficient on a grid</h4>
+            <p>Sample q with A=1/10,1/5 and ω=1,2 at tⱼ=(2π/ω)j/N for j=0,…,N−1 and N=64,128. Estimate q̇ with a periodic centred difference.</p>
+            <p class="check"><strong>Check.</strong> Compare average q̇²/2 with 5.4a and report convergence. Validate the static control is exactly zero.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Put a static shear and an oscillatory weak shear of equal amplitude on the same periodic box and compute the candidate quadratic response.</p>
+            <p class="check"><strong>Check.</strong> Fit only after checking amplitude-squared scaling. Report the static response, kinetic coefficient and sensitivity to frequency.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-5-5">
+          <summary>5.5 Use one Newton coupling twice</summary>
+          <section class="work-item" id="task-5-5-a">
+            <h4><a class="task-id" href="#task-5-5-a" aria-label="Link to task 5.5a">5.5a</a> Calibrate one Newtonian coefficient</h4>
+            <p>In a(r)=−GM/r², use synthetic calibration M=1,r=2,a=−1/4.</p>
+            <p class="check"><strong>Check.</strong> Infer G=1 and verify an independent arithmetic calculation gives the same result.</p>
+          </section>
+          <section class="work-item" id="task-5-5-b">
+            <h4><a class="task-id" href="#task-5-5-b" aria-label="Link to task 5.5b">5.5b</a> Predict a held-out acceleration</h4>
+            <p>Use G=1 frozen from the calibration fixture and test M=2,r=3 against expected acceleration −2/9.</p>
+            <p class="check"><strong>Check.</strong> Report the residual and also the residual from a fixed screened control a=−GM e^(−r)/r².</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Fit one linearized coupling to a static-source benchmark, then freeze it and predict the response to a different source profile using the same equations.</p>
+            <p class="check"><strong>Check.</strong> Compare held-out residuals with the corresponding continuum benchmark and report whether one coupling fits both within the declared error.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-5-6">
+          <summary>5.6 Test equal-mass source profiles</summary>
+          <section class="work-item" id="task-5-6-a">
+            <h4><a class="task-id" href="#task-5-6-a" aria-label="Link to task 5.6a">5.6a</a> Compare equal-mass spherical profiles</h4>
+            <p>Compare a unit-mass uniform sphere of radius 1 with a unit-mass uniform sphere of radius 1/2. Take G=1.</p>
+            <p class="check"><strong>Check.</strong> Verify both accelerations equal −1/4 at r=2 and they differ at r=3/4.</p>
+          </section>
+          <section class="work-item" id="task-5-6-b">
+            <h4><a class="task-id" href="#task-5-6-b" aria-label="Link to task 5.6b">5.6b</a> Validate a shape-sensitive control</h4>
+            <p>For the same spheres use the deliberately unphysical control a(r)=−exp(−R)/r² outside each sphere, with R its radius.</p>
+            <p class="check"><strong>Check.</strong> Verify its accelerations differ at r=2 and the test distinguishes it from 5.6a.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For two smooth spherical sources of equal mass and compact support, evaluate far-field acceleration in the candidate weak-field model.</p>
+            <p class="check"><strong>Check.</strong> Compare the profiles at common exterior radii, including grid refinement. Use a deliberately screened response to show the test can distinguish deviations.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

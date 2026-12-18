@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizon thermodynamics · Open Research · DMS Institute</title>
+  <meta name="description" content="Test entropy and detector benchmarks before making claims about black-hole formation and evaporation.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/horizon-thermodynamics/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Horizon thermodynamics</h1>
+      <p>Test entropy and detector benchmarks before making claims about black-hole formation and evaporation.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-8-1">
+          <summary>8.1 Reproduce the thermal ratio</summary>
+          <section class="work-item" id="task-8-1-a">
+            <h4><a class="task-id" href="#task-8-1-a" aria-label="Link to task 8.1a">8.1a</a> Compute a thermal ratio reference</h4>
+            <p>For a=2π and gaps ω=1,2,3, compute a ratio exp(−2πω/a) and its logarithm.</p>
+            <p class="check"><strong>Check.</strong> Verify log ratio is −ω. This is the exact benchmark for a detector solver.</p>
+          </section>
+          <section class="work-item" id="task-8-1-b">
+            <h4><a class="task-id" href="#task-8-1-b" aria-label="Link to task 8.1b">8.1b</a> Check detailed balance of rates</h4>
+            <p>Use β=1 and rates R↑=ω/(exp(βω)−1), R↓=R↑+ω at gaps 1,2,3.</p>
+            <p class="check"><strong>Check.</strong> Verify the ratio equals exp(−ω) to 10⁻¹². Swap the two rates to confirm the direction test fails.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For a fixed free-field detector benchmark with constant acceleration, calculate the excitation-to-de-excitation ratio at several positive energy gaps.</p>
+            <p class="check"><strong>Check.</strong> Compare with the known thermal ratio at matched acceleration. If using finite switching, report dependence on duration and switching shape.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-8-2">
+          <summary>8.2 Check horizon area bookkeeping</summary>
+          <section class="work-item" id="task-8-2-a">
+            <h4><a class="task-id" href="#task-8-2-a" aria-label="Link to task 8.2a">8.2a</a> Build a geometry scaling table</h4>
+            <p>Use a region of transverse width w at fixed depth 1/2 and a second region with depth w/2, for w=1,2,4,8. Compute area w² and both volumes.</p>
+            <p class="check"><strong>Check.</strong> Verify slopes versus w are 2,2,3. Identify which two columns cannot be distinguished by power-law fit on this design.</p>
+          </section>
+          <section class="work-item" id="task-8-2-b">
+            <h4><a class="task-id" href="#task-8-2-b" aria-label="Link to task 8.2b">8.2b</a> Test held-out area versus volume fits</h4>
+            <p>Use synthetic entropy S=3w² at w=1,2,4,8, and volume V=w³/2. Fit S=a w² and S=bV through the origin on the first three widths.</p>
+            <p class="check"><strong>Check.</strong> Verify the area model predicts S at w=8 exactly and tabulate the volume-model residual.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Vary the transverse size of a fixed-depth 3+1D Rindler-like region and measure a stated entropy estimator at one fixed physical regulator.</p>
+            <p class="check"><strong>Check.</strong> Compare area and volume fits on held-out sizes. Report the geometry, region fractions, and uncertainty at each size.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-8-3">
+          <summary>8.3 Separate area from cutoff effects</summary>
+          <section class="work-item" id="task-8-3-a">
+            <h4><a class="task-id" href="#task-8-3-a" aria-label="Link to task 8.3a">8.3a</a> Count modes across cutoffs</h4>
+            <p>Use eigenvalues [−4,−2,−1,0,1,2,4]. Retain modes with absolute value strictly greater than cutoffs 0,1,2,4.</p>
+            <p class="check"><strong>Check.</strong> Verify retained counts 6,4,2,0 and report how the result changes if equality is included.</p>
+          </section>
+          <section class="work-item" id="task-8-3-b">
+            <h4><a class="task-id" href="#task-8-3-b" aria-label="Link to task 8.3b">8.3b</a> Measure cutoff sensitivity on a fixed fixture</h4>
+            <p>For positive weights [1,2,4], remove entries ≤c, renormalize the remainder, and compute Shannon entropy at c=0,1,2.</p>
+            <p class="check"><strong>Check.</strong> Check the last value is zero. Compare direct computation with the binary-entropy formula at c=1.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>At one fixed area and shape, vary the entropy cutoff on identical samples.</p>
+            <p class="check"><strong>Check.</strong> Tabulate the paired shifts and identify any stable range for the chosen estimator. Include the raw mode count at each cutoff.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-8-4">
+          <summary>8.4 Test species additivity</summary>
+          <section class="work-item" id="task-8-4-a">
+            <h4><a class="task-id" href="#task-8-4-a" aria-label="Link to task 8.4a">8.4a</a> Verify product-state entropy additivity</h4>
+            <p>Take p=(1/4,3/4). Compute entropy for p and for its tuple of four product probabilities.</p>
+            <p class="check"><strong>Check.</strong> Verify H(p⊗p)=2H(p) within 10⁻¹². Label this as an independent-species reference.</p>
+          </section>
+          <section class="work-item" id="task-8-4-b">
+            <h4><a class="task-id" href="#task-8-4-b" aria-label="Link to task 8.4b">8.4b</a> Check a correlated species control</h4>
+            <p>Use joint distribution (1/4,0,0,3/4) for two binary species.</p>
+            <p class="check"><strong>Check.</strong> Verify each marginal is p and joint entropy is H(p), which differs from the independent-species result.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Put two independent identical free fields in a common fixed geometry and form the product state.</p>
+            <p class="check"><strong>Check.</strong> Check that the entropy across the same split doubles at the same regulator, with a one-field and tensor-product control.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-8-5">
+          <summary>8.5 Compare entropy and Newton normalizations</summary>
+          <section class="work-item" id="task-8-5-a">
+            <h4><a class="task-id" href="#task-8-5-a" aria-label="Link to task 8.5a">8.5a</a> Compare normalizations on a specified fixture</h4>
+            <p>Use inputs (A,S,G)=(8,2,1), (8,1,2), and (8,2,2). Compute S/A and 1/(4G) in matching units.</p>
+            <p class="check"><strong>Check.</strong> Verify the first two match and the third does not. Provide a reusable comparison function that takes precomputed S and G.</p>
+          </section>
+          <section class="work-item" id="task-8-5-b">
+            <h4><a class="task-id" href="#task-8-5-b" aria-label="Link to task 8.5b">8.5b</a> Audit a shared-regulator control</h4>
+            <p>At ε=1/2,1/4,1/8 compare synthetic S/A=1/4+ε and G=1/(1+4ε) at identical regulator values. Then deliberately mispair the first entropy with the last G.</p>
+            <p class="check"><strong>Check.</strong> Verify paired residuals vanish and the mispaired residual is nonzero. Treat the data solely as a verification fixture.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Take one regulated fixed-background model with both an entropy estimate and a weak-field coupling estimate, using the same regulator and units.</p>
+            <p class="check"><strong>Check.</strong> Report S/A and 1/(4G) with separate uncertainties over two or more regulator values. State which normalizations were fitted.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-8-6">
+          <summary>8.6 Simulate a unitary information baseline</summary>
+          <section class="work-item" id="task-8-6-a">
+            <h4><a class="task-id" href="#task-8-6-a" aria-label="Link to task 8.6a">8.6a</a> Simulate exact transfer of quantum information</h4>
+            <p>Start with Φ⁺=(|00⟩+|11⟩)/√2 between a reference and a system qubit and one output qubit in ⎪0⟩. Swap system and output.</p>
+            <p class="check"><strong>Check.</strong> Trace out the system and verify the squared fidelity ⟨Φ⁺|ρ_RO|Φ⁺⟩ equals one.</p>
+          </section>
+          <section class="work-item" id="task-8-6-b">
+            <h4><a class="task-id" href="#task-8-6-b" aria-label="Link to task 8.6b">8.6b</a> Test the information-loss control</h4>
+            <p>Start with the same state, discard the system qubit, and leave output in ⎪0⟩.</p>
+            <p class="check"><strong>Check.</strong> Verify reference–output Bell fidelity is 1/4 and compare it with 8.6a.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Build a small qubit circuit that transfers one qubit per step from a system to an output register.</p>
+            <p class="check"><strong>Check.</strong> Compute output entropy and final recovery fidelity for a known initial entangled state. Compare with a circuit that discards a qubit.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

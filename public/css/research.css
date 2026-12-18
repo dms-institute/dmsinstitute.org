@@ -1,0 +1,87 @@
+/* Problem index and disclosures */
+.problem-list { list-style: none; margin: 0 0 2rem; padding: 0; }
+.problem-list li { border-bottom: 1px solid var(--line); }
+.problem-list a { display: block; padding: 0.65rem 0; color: var(--text); }
+.problem-list a:hover, .problem-list a:focus-visible { color: var(--select); }
+.subproblem { margin-block: 0.75rem; border: 1px solid var(--line); border-radius: 6px; }
+.subproblem > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 600; }
+.subproblem[open] > summary { border-bottom: 1px solid var(--line); }
+.subproblem > :not(summary) { margin-inline: 1rem; }
+.subproblem .work-item + .work-item { border-top: 1px solid var(--line); }
+.subproblem .work-item { padding-block: 0.6rem; }
+.subproblem h4 { margin-block: 0.2rem 0.5rem; }
+.subproblem .check { margin-bottom: 0.5rem; }
+.subproblem .research-target { padding-block: 0.6rem; }
+.subproblem .research-target summary { cursor: pointer; }
+.subproblem :target, .subproblem:target { scroll-margin-top: 5rem; }
+.problem-help { margin-top: 1.5rem; }
+
+/* Research directory */
+.research-directory .directory-intro {
+  padding-block: clamp(1rem, 4vw, 3rem) 1.4rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.research-directory .directory-intro h1 {
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.research-directory .directory-intro p {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.directory-heading {
+  margin: 2rem 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.directory-heading a { color: var(--text); }
+.problem-tiles {
+  --tile-accent: #86b5ff;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+}
+.physics-tiles { --tile-accent: #7cdbbf; }
+.problem-tiles li { min-width: 0; border: 0; }
+.problem-tiles .problem-tile > summary {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  height: 100%;
+  min-height: 7.5rem;
+  padding: 1.1rem 2.8rem 1.1rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--tile-accent);
+  border-radius: 9px;
+  background: linear-gradient(125deg, var(--panel), var(--bg1));
+  list-style: none;
+  cursor: pointer;
+}
+.problem-tile > summary:is(:hover, :focus-visible) {
+  background: var(--panel);
+  border-color: var(--tile-accent);
+  color: var(--text);
+}
+.problem-tile > summary:focus-visible { outline: 2px solid var(--tile-accent); outline-offset: 3px; }
+.tile-title { font-size: 1.06rem; font-weight: 650; line-height: 1.25; }
+.tile-description { color: var(--dim); line-height: 1.45; }
+.tile-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--tile-accent);
+  font-size: 1.1rem;
+}
+
+.problem-tile > summary::-webkit-details-marker { display: none; }
+.problem-tiles > li:has(> .problem-tile[open]) { grid-column: 1 / -1; }
+.problem-tile[open] > summary { min-height: auto; }
+.problem-tile[open] > summary .tile-arrow { font-size: 0; }
+.problem-tile[open] > summary .tile-arrow::before { content: "−"; font-size: 1.1rem; }
+.tile-content { padding: 0.25rem 0.9rem 0.9rem; }
+.tile-content > a { display: inline-block; color: var(--dim); }
+.tile-content .tile-subproblems a:not(.card) { display: inline; padding: 0; }
+.tile-content .subproblem { background: var(--bg1); }
+.tile-status:empty { margin: 0; }

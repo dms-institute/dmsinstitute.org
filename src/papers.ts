@@ -258,7 +258,7 @@ function paperPage(paper: SitePaper, opts?: { isNew?: boolean }): string {
       <a href="/papers/" aria-current="page">Papers</a>
       <a href="/contact/">Contact</a>
       <a href="https://physide.org">PhysIDE</a>
-      <a href="/research/">Research</a>
+      <a href="/research/">Open Research</a>
       <a href="/tools/">Tools</a>
     </nav>
   </header>

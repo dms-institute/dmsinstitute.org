@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matter backreaction · Open Research · DMS Institute</title>
+  <meta name="description" content="Build tests for a conserved matter source and mutually consistent geometry and matter evolution.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/backreaction/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Matter backreaction</h1>
+      <p>Build tests for a conserved matter source and mutually consistent geometry and matter evolution.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-6-1">
+          <summary>6.1 Check the free matter stress tensor</summary>
+          <section class="work-item" id="task-6-1-a">
+            <h4><a class="task-id" href="#task-6-1-a" aria-label="Link to task 6.1a">6.1a</a> Derive local energy conservation</h4>
+            <p>Use φ(t,x)=cos(t)cos(x), e=(φₜ²+φₓ²)/2 and j=−φₜφₓ.</p>
+            <p class="check"><strong>Check.</strong> Differentiate analytically and verify ∂ₜe+∂ₓj=0. Compute the integral of e over one spatial period.</p>
+          </section>
+          <section class="work-item" id="task-6-1-b">
+            <h4><a class="task-id" href="#task-6-1-b" aria-label="Link to task 6.1b">6.1b</a> Measure the finite-difference residual</h4>
+            <p>Sample the exact e,j in 6.1a at t=0.3 and xⱼ=2πj/N for j=0,…,N−1 and N=16,32,64. Differentiate both with centred differences using equal time and space steps 2π/N.</p>
+            <p class="check"><strong>Check.</strong> Report max residual. Since the exact residual can cancel on equal steps, also use time step half the spatial step and check that the residual decreases by about a factor of four per refinement for that control.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>On a periodic grid, evolve a free scalar standing wave and construct a discrete stress tensor for the update scheme.</p>
+            <p class="check"><strong>Check.</strong> Compare its energy and local continuity residual against the continuum solution at three resolutions. Include an intentionally inconsistent stencil.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-6-2">
+          <summary>6.2 Test conservation of a matter source</summary>
+          <section class="work-item" id="task-6-2-a">
+            <h4><a class="task-id" href="#task-6-2-a" aria-label="Link to task 6.2a">6.2a</a> Verify a conserved manufactured source</h4>
+            <p>On a periodic 2D domain use j=(sin x cos y,−cos x sin y). Compute analytic and centred-difference divergence on a 32×32 grid with each coordinate sampled uniformly on [0,2π), excluding the right endpoint.</p>
+            <p class="check"><strong>Check.</strong> Check both vanish within 10⁻¹² on the matched grid.</p>
+          </section>
+          <section class="work-item" id="task-6-2-b">
+            <h4><a class="task-id" href="#task-6-2-b" aria-label="Link to task 6.2b">6.2b</a> Detect an injected source violation</h4>
+            <p>Add sin(x)/10 to the first component of the source in 6.2a.</p>
+            <p class="check"><strong>Check.</strong> Compare the computed divergence to 0.1cos(x) on 32 and 64 square grids and show the error decreases.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Use a smooth conserved continuum source as input to a discrete weak-field solver and evaluate its discrete divergence.</p>
+            <p class="check"><strong>Check.</strong> Report the residual scaling and rerun with an injected nonconserved component whose divergence is known.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-6-3">
+          <summary>6.3 Propagate a linear constraint</summary>
+          <section class="work-item" id="task-6-3-a">
+            <h4><a class="task-id" href="#task-6-3-a" aria-label="Link to task 6.3a">6.3a</a> Prove toy constraint propagation</h4>
+            <p>Use q′=p, p′=−q and C=q²+p²−1. Take initial states (1,0) and (2,0).</p>
+            <p class="check"><strong>Check.</strong> Prove C′=0 and list the conserved value for each state.</p>
+          </section>
+          <section class="work-item" id="task-6-3-b">
+            <h4><a class="task-id" href="#task-6-3-b" aria-label="Link to task 6.3b">6.3b</a> Check two discrete updates</h4>
+            <p>For the same system compare exact rotation by 0.1 with forward Euler at timestep 0.1, for 100 steps starting at (1,0).</p>
+            <p class="check"><strong>Check.</strong> Verify exact rotation preserves C to 10⁻¹² and Euler gives C=(1.01)^100−1 to numerical tolerance.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Initialize one linear constraint on a periodic weak-field toy system and evolve it with the corresponding matter source.</p>
+            <p class="check"><strong>Check.</strong> Track the maximum constraint residual over a fixed physical duration with and without a known constraint violation at initialization.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-6-4">
+          <summary>6.4 Run one feedback step</summary>
+          <section class="work-item" id="task-6-4-a">
+            <h4><a class="task-id" href="#task-6-4-a" aria-label="Link to task 6.4a">6.4a</a> Differentiate one weak feedback step</h4>
+            <p>Use x₁=x₀+h(v₀+gφ), φ=αx₀², and x₀=2,h=1/10,v₀=1,α=1/5.</p>
+            <p class="check"><strong>Check.</strong> Derive dx₁/dg and verify a central difference with step 10⁻⁴ matches to 10⁻¹⁰.</p>
+          </section>
+          <section class="work-item" id="task-6-4-b">
+            <h4><a class="task-id" href="#task-6-4-b" aria-label="Link to task 6.4b">6.4b</a> Test a feedback-off control</h4>
+            <p>At g=1/50 compute the difference in x₁ between α=1/5 and α=0 in the fixture in 6.4a.</p>
+            <p class="check"><strong>Check.</strong> Verify the difference equals hgαx₀². Confirm it vanishes at g=0.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For a weak prescribed scalar wave, compute the metric response and its leading correction to the scalar wave operator.</p>
+            <p class="check"><strong>Check.</strong> Compare the first-order matter correction with a finite difference in source amplitude. Repeat with the coupling switched off as a control.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-6-5">
+          <summary>6.5 Test vacuum subtraction in a box</summary>
+          <section class="work-item" id="task-6-5-a">
+            <h4><a class="task-id" href="#task-6-5-a" aria-label="Link to task 6.5a">6.5a</a> Sum regulated oscillator vacuum energies</h4>
+            <p>For independent modes ωₙ=n, compute E₀=Σωₙ/2 through cutoffs N=8,16,32.</p>
+            <p class="check"><strong>Check.</strong> Check the sum against N(N+1)/4 and show that it grows with N.</p>
+          </section>
+          <section class="work-item" id="task-6-5-b">
+            <h4><a class="task-id" href="#task-6-5-b" aria-label="Link to task 6.5b">6.5b</a> Subtract a matched reference</h4>
+            <p>Excite mode n=3 once in the model in 6.5a, leaving other modes in their ground state.</p>
+            <p class="check"><strong>Check.</strong> Verify excited energy minus vacuum energy equals 3 at each cutoff. Use subtraction at mismatched cutoffs as a failure control.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Choose one regulated free-field energy density and subtract a reference state at the same regulator and box size.</p>
+            <p class="check"><strong>Check.</strong> Compare the two raw energies and their difference under refinement. Include a one-mode excitation with a known discrete energy gap.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-6-6">
+          <summary>6.6 Map feedback stability</summary>
+          <section class="work-item" id="task-6-6-a">
+            <h4><a class="task-id" href="#task-6-6-a" aria-label="Link to task 6.6a">6.6a</a> Derive stability bounds for a toy update</h4>
+            <p>For a pair x,y define (x′,y′)=(x+hgy,y−hgx). Compare eigenvalue moduli for g=0 and g=1 at h=1/10.</p>
+            <p class="check"><strong>Check.</strong> Show the modulus is √(1+h²g²) and identify the growing case.</p>
+          </section>
+          <section class="work-item" id="task-6-6-b">
+            <h4><a class="task-id" href="#task-6-6-b" aria-label="Link to task 6.6b">6.6b</a> Check the unstable growth numerically</h4>
+            <p>Start from (1,0) and apply the update in 6.6a 100 times at h=1/20 and 1/10, with g=1.</p>
+            <p class="check"><strong>Check.</strong> Verify the norms match (1+h²)^50 within 10⁻¹². Report the ratio of observed norms.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Use a two-mode toy system with an explicit coupled update, and scan a small grid of timestep and coupling values.</p>
+            <p class="check"><strong>Check.</strong> Compare the observed growth rate with the eigenvalues of the linear update matrix. Delimit the stable range for that toy model.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

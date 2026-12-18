@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extreme regimes · Open Research · DMS Institute</title>
+  <meta name="description" content="Test controlled toy models of collapse and cosmology before attempting a physical high-curvature prediction.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/extreme-regimes/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Extreme regimes</h1>
+      <p>Test controlled toy models of collapse and cosmology before attempting a physical high-curvature prediction.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-9-1">
+          <summary>9.1 Reproduce a collapse reference</summary>
+          <section class="work-item" id="task-9-1-a">
+            <h4><a class="task-id" href="#task-9-1-a" aria-label="Link to task 9.1a">9.1a</a> Evaluate a dust-collapse reference trajectory</h4>
+            <p>Use the normalized parametric reference R(η)=(1+cos η)/2 and t(η)=(η+sin η)/π for η∈[0,π].</p>
+            <p class="check"><strong>Check.</strong> Verify the initial and final values and record R,t at η=π/2. The endpoint is a limiting value only.</p>
+          </section>
+          <section class="work-item" id="task-9-1-b">
+            <h4><a class="task-id" href="#task-9-1-b" aria-label="Link to task 9.1b">9.1b</a> Invert one regular collapse time</h4>
+            <p>Using the same t,R find η for t=1/2 by bisection on [0,π].</p>
+            <p class="check"><strong>Check.</strong> Reinsert the root and check abs(t−1/2)&lt;10⁻¹⁰. Compare R with an independent Brent solve.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Solve the classical Oppenheimer–Snyder dust benchmark, using the analytic interior scale factor or a direct numerical integrator up to a declared regular time.</p>
+            <p class="check"><strong>Check.</strong> Compare the surface radius and collapse time with the analytic benchmark over the regular interval. Release initial conditions and error estimates.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-9-2">
+          <summary>9.2 Check sensitivity near a high-curvature cutoff</summary>
+          <section class="work-item" id="task-9-2-a">
+            <h4><a class="task-id" href="#task-9-2-a" aria-label="Link to task 9.2a">9.2a</a> Locate a toy minimum at fixed parameter</h4>
+            <p>Use a(t)=√(t²+ε²) on [−1,1] for ε=1/4,1/8. Derive the minimum and sample on midpoint grids with 32,64,128 cells.</p>
+            <p class="check"><strong>Check.</strong> Verify the sampled minimum converges to ε when the grid is refined.</p>
+          </section>
+          <section class="work-item" id="task-9-2-b">
+            <h4><a class="task-id" href="#task-9-2-b" aria-label="Link to task 9.2b">9.2b</a> Separate numerical and parameter variation</h4>
+            <p>Using the same function, fix a 256-cell midpoint grid and vary ε=1/4,1/8,1/16.</p>
+            <p class="check"><strong>Check.</strong> Compare measured minimum to ε and quantify the smaller, separate sampling bias at each value.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For a single modified homogeneous evolution equation, vary the numerical step and the physical cutoff independently.</p>
+            <p class="check"><strong>Check.</strong> Report separate convergence results and determine whether a putative bounce survives timestep refinement for each cutoff.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-9-3">
+          <summary>9.3 Test initial-data dependence</summary>
+          <section class="work-item" id="task-9-3-a">
+            <h4><a class="task-id" href="#task-9-3-a" aria-label="Link to task 9.3a">9.3a</a> Derive sensitivity of a toy evolution</h4>
+            <p>Use x′=λx with λ=1, x₀=1 and x₀′=1+10⁻³.</p>
+            <p class="check"><strong>Check.</strong> Compute exact trajectory differences at t=0,1,2 and verify the difference grows by e per unit time.</p>
+          </section>
+          <section class="work-item" id="task-9-3-b">
+            <h4><a class="task-id" href="#task-9-3-b" aria-label="Link to task 9.3b">9.3b</a> Compare two initial conditions numerically</h4>
+            <p>Use explicit Euler on the same pair to t=2 at steps 1/20,1/40,1/80.</p>
+            <p class="check"><strong>Check.</strong> Report error in trajectory difference relative to 9.3a and verify it decreases with step size.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Run one homogeneous toy model from a range of smooth initial data satisfying its constraint, including perturbations of a reference solution.</p>
+            <p class="check"><strong>Check.</strong> Plot the divergence of solutions and conservation residuals over a fixed interval. Declare the interval where prediction is numerically reliable.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-9-4">
+          <summary>9.4 Build a late-time baseline</summary>
+          <section class="work-item" id="task-9-4-a">
+            <h4><a class="task-id" href="#task-9-4-a" aria-label="Link to task 9.4a">9.4a</a> Check a flat distance integrator</h4>
+            <p>Implement D(z)=∫₀ᶻ dz′/[Ωₘ(1+z′)^3+1−Ωₘ]^(1/2) in units c/H₀=1. Test Ωₘ=0 and z=0.1,0.5,1.</p>
+            <p class="check"><strong>Check.</strong> Verify D=z within 10⁻¹⁰ for both trapezoidal and adaptive quadrature.</p>
+          </section>
+          <section class="work-item" id="task-9-4-b">
+            <h4><a class="task-id" href="#task-9-4-b" aria-label="Link to task 9.4b">9.4b</a> Check an independent matter-only limit</h4>
+            <p>For Ωₘ=1 in the same integral compute the analytic expression 2(1−1/√(1+z)).</p>
+            <p class="check"><strong>Check.</strong> Compare adaptive quadrature at z=0.1,0.5,1 and verify agreement to 10⁻¹⁰.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Implement a flat ΛCDM distance calculation from its background expansion history and verify its low-redshift limit.</p>
+            <p class="check"><strong>Check.</strong> Cross-check distances against a second quadrature and reproduce one published distance benchmark for a stated parameter set.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-9-5">
+          <summary>9.5 Check a stochastic cosmology toy model</summary>
+          <section class="work-item" id="task-9-5-a">
+            <h4><a class="task-id" href="#task-9-5-a" aria-label="Link to task 9.5a">9.5a</a> Generate a fixed stochastic control</h4>
+            <p>Use NumPy default_rng(99).standard_normal((5000,2)) to draw rows (a,b). Map each row to (a,0.6a+0.8b).</p>
+            <p class="check"><strong>Check.</strong> Check mean components within 0.05 of zero and covariance entries within 0.05 of [[1,0.6],[0.6,1]].</p>
+          </section>
+          <section class="work-item" id="task-9-5-b">
+            <h4><a class="task-id" href="#task-9-5-b" aria-label="Link to task 9.5b">9.5b</a> Propagate noise into a fixed statistic</h4>
+            <p>Use draws from the same seeded fixture. The statistic is S=(δ₁+δ₂)/2. Include a separate all-zero control.</p>
+            <p class="check"><strong>Check.</strong> Check variance within 0.05 of 0.8 and verify exact zero for the control.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Simulate one explicit zero-mean stochastic perturbation law and a fixed-amplitude null case on the same redshift grid.</p>
+            <p class="check"><strong>Check.</strong> Verify programmed means and covariances across fixed seeds, then quantify the change in a distance statistic before any data fit.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-9-6">
+          <summary>9.6 Count independent ultraviolet inputs</summary>
+          <section class="work-item" id="task-9-6-a">
+            <h4><a class="task-id" href="#task-9-6-a" aria-label="Link to task 9.6a">9.6a</a> Calibrate a regulated synthetic model</h4>
+            <p>Use fε(x)=aε+bεx+εx². For ε=1/4 and 1/8 enforce fε(0)=1 and fε(1)=2.</p>
+            <p class="check"><strong>Check.</strong> Solve the two equations and check both reference values exactly with rational arithmetic.</p>
+          </section>
+          <section class="work-item" id="task-9-6-b">
+            <h4><a class="task-id" href="#task-9-6-b" aria-label="Link to task 9.6b">9.6b</a> Audit the prediction with fixed inputs</h4>
+            <p>Using the calibrated model in 9.6a predict fε(2) at both regulator values without additional calibration.</p>
+            <p class="check"><strong>Check.</strong> Verify fε(2)=3+2ε. Report the drift and what additional observable could test an extension.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Write the first two terms of a specified toy observable at two regulators and calibrate the same couplings against two reference measurements.</p>
+            <p class="check"><strong>Check.</strong> Predict an unused observable at each regulator and report sensitivity to regulator choice and any new input introduced.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

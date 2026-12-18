@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consciousness Phenomena Benchmark · Open Research · DMS Institute</title>
+  <meta name="description" content="A theory-neutral benchmark of 100 empirical consciousness phenomena across 10 constraint classes with qualitative constraints and quantitative targets. Stage 1 tests minimal qualitative coverage; Stage 2 tests numerical reproduction.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <style>
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+      margin: 1rem 0 1.4rem;
+      font: 0.78rem var(--mono);
+      color: var(--dim);
+    }
+    .meta-bar a { color: var(--select); text-decoration: none; }
+    .meta-bar a:hover { text-decoration: underline; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .filter-btn {
+      background: var(--panel);
+      color: var(--dim);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font: 0.74rem var(--mono);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .filter-btn.active {
+      border-color: var(--select);
+      color: var(--text);
+      background: var(--bg1);
+    }
+    .search-box {
+      margin-left: auto;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.35rem 0.65rem;
+      font: 0.8rem var(--font);
+      min-width: 14rem;
+    }
+    .search-box:focus { outline: none; border-color: var(--select); }
+
+    .phenomena-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+    article.phenomenon {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.2rem;
+    }
+    article.phenomenon .row1 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    article.phenomenon .pid {
+      font: 0.72rem var(--mono);
+      color: var(--select);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 0.05rem 0.4rem;
+    }
+    article.phenomenon h3 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
+    article.phenomenon .cls-tag {
+      margin-left: auto;
+      font: 0.68rem var(--mono);
+      color: var(--mute);
+    }
+    article.phenomenon p.finding {
+      margin: 0 0 0.65rem;
+      color: var(--dim);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.6rem 1rem;
+      margin: 0 0 0.65rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .spec-item strong {
+      display: block;
+      font: 0.65rem var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      margin-bottom: 0.2rem;
+    }
+    .spec-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .cites {
+      font: 0.74rem var(--mono);
+      color: var(--mute);
+    }
+
+    .prompt-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-top: 0.6rem;
+    }
+    .prompt-box pre {
+      margin: 0.5rem 0 0.7rem;
+      padding: 0.75rem;
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font: 0.76rem/1.5 var(--mono);
+      color: var(--text);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: var(--bg1);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 0.35rem 0.75rem;
+      font: 0.74rem var(--mono);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--select); }
+
+    @media (max-width: 640px) {
+      .search-box { margin-left: 0; width: 100%; }
+      article.phenomenon .cls-tag { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <main class="landing">
+    <div class="hero">
+      <div class="mark">Open Research · Benchmark v0.3</div>
+      <h1>Consciousness Phenomena Benchmark</h1>
+      <p>A theory-neutral catalog of 100 empirical consciousness phenomena across 10 constraint classes. A minimal theory of consciousness should first account for <em>all</em> entries from a compact, explicit axiom set (qualitative coverage), and then reproduce their measured numerical signatures under a single parameterization.</p>
+    </div>
+
+    <div class="meta-bar">
+      <span id="count-label">100 phenomena · 10 constraint classes</span>
+      <span>Scope: phenomena-only (v0.3)</span>
+      <a href="/research/consciousness/phenomena.json">Download phenomena.json</a>
+      <a href="/research/">← Back to Open Research</a>
+    </div>
+
+    <h2 class="group">Two-stage test protocol</h2>
+    <div class="subproblems">
+      <details class="subproblem" id="stage-1" open>
+        <summary>Stage 1 · Minimal qualitative coverage</summary>
+        <section class="work-item">
+          <p>State a compact, fixed set of axioms or dynamical principles. Explain every phenomenon below without ad hoc per-phenomenon patches, and list an explicit empirical falsifier for each claim.</p>
+          <p class="check"><strong>Check.</strong> Every entry from CPB-001 to CPB-100 has an explanation derived from the stated axioms and a falsifier. No entry needs an added assumption.</p>
+        </section>
+      </details>
+      <details class="subproblem" id="stage-2">
+        <summary>Stage 2 · Quantitative and numerical targets</summary>
+        <section class="work-item">
+          <p>Formalize the minimal theory and reproduce the numerical targets (PCI threshold, permutation entropy and cross-decoding, rivalry dwell-time distributions, ignition and attentional-blink timescales) without separate per-task fits.</p>
+          <p class="check"><strong>Check.</strong> One parameterization reproduces each listed signature within its published uncertainty.</p>
+        </section>
+      </details>
+    </div>
+
+    <h2 class="group">Phenomena catalog</h2>
+    <div class="controls" id="controls">
+      <button class="filter-btn active" data-cls="all">All (100)</button>
+      <input class="search-box" id="search" type="search" placeholder="Filter by keyword, metric, or author…">
+    </div>
+
+    <div class="phenomena-list" id="phenomena-list">
+      <p class="mutetext">Loading phenomena catalog…</p>
+    </div>
+
+    <h2 class="group">Test a theory with your agent</h2>
+    <div class="prompt-box">
+      <p class="mutetext" style="margin:0;font-size:.84rem">Copy this prompt to score any candidate theory of consciousness against the v0.3 phenomena catalog:</p>
+      <pre id="agent-prompt">Fetch https://dmsinstitute.org/research/consciousness/phenomena.json.
+Given a candidate theory of consciousness (stated as a compact list of axioms/mechanisms), evaluate it across all 100 phenomena (CPB-001 through CPB-100):
+1. Stage 1 (Qualitative): For each phenomenon, state whether the axioms predict the qualitative constraint directly, require an extra assumption (name it), or conflict with it. Provide one falsifier per phenomenon.
+2. Stage 2 (Quantitative): Identify which numerical targets the theory can already derive or simulate from shared parameters, and which remain open.
+3. Summary: Report total direct passes, extra-assumption passes, conflicts, and the single sharpest empirical test separating this theory from rival theories.</pre>
+      <button class="copy-btn" id="copy-btn" type="button">Copy agent prompt</button>
+    </div>
+
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/research/">Open Research</a>
+      <a href="/program/">Research program</a>
+      <a href="https://github.com/dmsinstitute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+
+  <script>
+    (async function () {
+      const listEl = document.getElementById('phenomena-list');
+      const controlsEl = document.getElementById('controls');
+      const searchEl = document.getElementById('search');
+      const countEl = document.getElementById('count-label');
+      const copyBtn = document.getElementById('copy-btn');
+
+      copyBtn.addEventListener('click', async () => {
+        const text = document.getElementById('agent-prompt').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => (copyBtn.textContent = 'Copy agent prompt'), 1500);
+        } catch {
+          copyBtn.textContent = 'Select & copy manually';
+        }
+      });
+
+      let data;
+      try {
+        const res = await fetch('/research/consciousness/phenomena.json');
+        data = await res.json();
+      } catch (err) {
+        listEl.innerHTML = '<p class="mutetext">Could not load phenomena.json.</p>';
+        return;
+      }
+
+      const classMap = Object.fromEntries(data.classes.map(c => [c.id, c]));
+      let activeClass = 'all';
+      let query = '';
+
+      for (const cls of data.classes) {
+        const count = data.phenomena.filter(p => p.class === cls.id).length;
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.dataset.cls = cls.id;
+        btn.textContent = `${cls.name} (${count})`;
+        controlsEl.insertBefore(btn, searchEl);
+      }
+
+      controlsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        controlsEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeClass = btn.dataset.cls;
+        render();
+      });
+
+      searchEl.addEventListener('input', () => {
+        query = searchEl.value.trim().toLowerCase();
+        render();
+      });
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function render() {
+        const filtered = data.phenomena.filter(p => {
+          if (activeClass !== 'all' && p.class !== activeClass) return false;
+          if (!query) return true;
+          const hay = [p.id, p.title, p.finding, p.qualitative_constraint, p.numerical_target, ...(p.citations || []), ...(p.tags || [])].join(' ').toLowerCase();
+          return hay.includes(query);
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${data.phenomena.length} phenomena · ${data.classes.length} constraint classes`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<p class="mutetext">No phenomena match that filter.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(p => `
+          <article class="phenomenon" id="${esc(p.id)}">
+            <div class="row1">
+              <span class="pid">${esc(p.id)}</span>
+              <h3>${esc(p.title)}</h3>
+              <span class="cls-tag">${esc(classMap[p.class]?.name || p.class)}</span>
+            </div>
+            <p class="finding">${esc(p.finding)}</p>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <strong>Qualitative constraint</strong>
+                <span>${esc(p.qualitative_constraint)}</span>
+              </div>
+              <div class="spec-item">
+                <strong>Numerical target</strong>
+                <span>${esc(p.numerical_target)}</span>
+              </div>
+            </div>
+            <div class="cites">Ref: ${p.citations.map(esc).join(' · ')}</div>
+          </article>
+        `).join('');
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

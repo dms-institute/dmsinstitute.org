@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuum limit · Open Research · DMS Institute</title>
+  <meta name="description" content="Define refinement and test convergence and regulator dependence at fixed physical separation.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/continuum-limit/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Continuum limit</h1>
+      <p>Define refinement and test convergence and regulator dependence at fixed physical separation.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-3-1">
+          <summary>3.1 Fixed-volume refinement set</summary>
+          <section class="work-item" id="task-3-1-a">
+            <h4><a class="task-id" href="#task-3-1-a" aria-label="Link to task 3.1a">3.1a</a> Implement the fixed diamond sampler</h4>
+            <p>In two dimensions draw independent u,v uniform on [0,1] and map to t=(u+v)/2, x=(u−v)/2. Use counts 64,128,256 and seed 2026.</p>
+            <p class="check"><strong>Check.</strong> Save three position arrays. Verify all u,v reconstructed from positions lie within [0,1].</p>
+          </section>
+          <section class="work-item" id="task-3-1-b">
+            <h4><a class="task-id" href="#task-3-1-b" aria-label="Link to task 3.1b">3.1b</a> Check fixed pair bins</h4>
+            <p>Use the four null-coordinate points (0,0), (1/4,1/4), (1/2,1/2), (3/4,1/4). Define strict timelike pairs by Δu,Δv&gt;0 and τ=√(ΔuΔv).</p>
+            <p class="check"><strong>Check.</strong> Tabulate all timelike pairs and τ. Check the pair (1/2,1/2) to (3/4,1/4) is spacelike.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Sprinkle one flat 1+1D causal diamond at three densities, keeping the physical region, mass and separation bins fixed.</p>
+            <p class="check"><strong>Check.</strong> Release coordinates and seeds. Compare empirical counts and separation histograms with interval volume and sampling expectations.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-3-2">
+          <summary>3.2 Check a scalar retarded kernel</summary>
+          <section class="work-item" id="task-3-2-a">
+            <h4><a class="task-id" href="#task-3-2-a" aria-label="Link to task 3.2a">3.2a</a> Check the massless kernel</h4>
+            <p>In the order relation of 3.1b define G=1/2 on strict timelike pairs and zero elsewhere. Evaluate G for all directed off-diagonal pairs.</p>
+            <p class="check"><strong>Check.</strong> Check G equals 1/2 twice along consecutive pairs of the first three points, and vanishes for reversed and spacelike pairs.</p>
+          </section>
+          <section class="work-item" id="task-3-2-b">
+            <h4><a class="task-id" href="#task-3-2-b" aria-label="Link to task 3.2b">3.2b</a> Add a massive reference</h4>
+            <p>At mass 1 evaluate the continuum reference G=J₀(τ)/2 on the timelike pairs in 3.1b. Compute J₀ by its Taylor series and separately with SciPy.</p>
+            <p class="check"><strong>Check.</strong> Require absolute agreement within 10⁻¹². Keep exact zero on all spacelike and reversed pairs.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For timelike pairs in the interior of the flat diamond, compare a stated causal-set scalar retarded kernel with the 1+1D Klein–Gordon kernel.</p>
+            <p class="check"><strong>Check.</strong> Publish errors and uncertainties in fixed separation bins at the three densities. Include spacelike pairs as a zero-support check.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-3-3">
+          <summary>3.3 Separate boundary from density effects</summary>
+          <section class="work-item" id="task-3-3-a">
+            <h4><a class="task-id" href="#task-3-3-a" aria-label="Link to task 3.3a">3.3a</a> Calculate exact boundary clipping</h4>
+            <p>Compare [0,1]² and [0,2]² in null coordinates. For centres (1/2,1/2) and (7/8,7/8), intersect a square probe of half-width 1/4 with each domain.</p>
+            <p class="check"><strong>Check.</strong> Verify the first area is 1/4 in both domains; the second is 9/64 in the small domain and 1/4 in the large one.</p>
+          </section>
+          <section class="work-item" id="task-3-3-b">
+            <h4><a class="task-id" href="#task-3-3-b" aria-label="Link to task 3.3b">3.3b</a> Measure boundary clipping numerically</h4>
+            <p>With NumPy seed 2026 draw 10,000 points uniformly in each probe square of 3.3a and estimate the area that lies inside each domain.</p>
+            <p class="check"><strong>Check.</strong> Check each estimate against the corresponding exact area with absolute tolerance 0.01.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>At the same density, evaluate a single bulk observable on aligned interior pairs in two causal diamonds of different sizes.</p>
+            <p class="check"><strong>Check.</strong> Report paired differences for interior and near-boundary bins, with a repeat at a second density.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-3-4">
+          <summary>3.4 Test one regulator change</summary>
+          <section class="work-item" id="task-3-4-a">
+            <h4><a class="task-id" href="#task-3-4-a" aria-label="Link to task 3.4a">3.4a</a> Compare two fixed smoothing rules</h4>
+            <p>Sample f(x)=cos(x)+cos(4x) at xⱼ=2πj/N for j=0,…,N−1 and N=32,64. In Fourier space use a sharp cutoff at mode 2 and a Gaussian multiplier exp(−k²/8).</p>
+            <p class="check"><strong>Check.</strong> Verify the sharp rule removes mode 4 and the Gaussian multiplies it by exp(−2) at both grids.</p>
+          </section>
+          <section class="work-item" id="task-3-4-b">
+            <h4><a class="task-id" href="#task-3-4-b" aria-label="Link to task 3.4b">3.4b</a> Test a fixed-scale output under refinement</h4>
+            <p>On the same f, compare the smoothed values at x=0 for N=32 and N=64.</p>
+            <p class="check"><strong>Check.</strong> Check each rule is grid-stable to 10⁻¹² on this fixture. Report the difference between the two regulators, which persists.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>On identical fixtures, evaluate the same scalar observable with two explicit spectral cutoffs and one fixed physical smearing scale.</p>
+            <p class="check"><strong>Check.</strong> Plot the paired differences against density and report whether they shrink over the tested range.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-3-5">
+          <summary>3.5 Hold out a scale when fitting</summary>
+          <section class="work-item" id="task-3-5-a">
+            <h4><a class="task-id" href="#task-3-5-a" aria-label="Link to task 3.5a">3.5a</a> Fit one parameter on one bin</h4>
+            <p>Use Fₕ(r)=aₕr+r² with h∈{1/8,1/16}, calibrated against target F(r)=r+r²+h at r=1.</p>
+            <p class="check"><strong>Check.</strong> Derive aₕ and compare with a one-parameter numerical fit to 10⁻¹².</p>
+          </section>
+          <section class="work-item" id="task-3-5-b">
+            <h4><a class="task-id" href="#task-3-5-b" aria-label="Link to task 3.5b">3.5b</a> Evaluate a held-out separation</h4>
+            <p>Freeze those fitted values and evaluate at r=2. Compare to the target and to a fixed a=1 baseline.</p>
+            <p class="check"><strong>Check.</strong> Verify fitted signed error +h and fixed signed error −h. Report absolute errors separately.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Fit one running parameter to one separation bin at each density and predict the observable in a second, predeclared bin.</p>
+            <p class="check"><strong>Check.</strong> Publish fitted values and held-out residuals against a fixed-parameter baseline and report sensitivity to the calibration bin.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-3-6">
+          <summary>3.6 Compare boosted probes</summary>
+          <section class="work-item" id="task-3-6-a">
+            <h4><a class="task-id" href="#task-3-6-a" aria-label="Link to task 3.6a">3.6a</a> Check invariant interval under boosts</h4>
+            <p>Use (Δt,Δx)=(1,0) and rapidities 0, 1/2, 1. Apply the boost Δt′=cosh η Δt+sinh η Δx and Δx′=sinh η Δt+cosh η Δx.</p>
+            <p class="check"><strong>Check.</strong> Verify Δt′²−Δx′² equals 1 within 10⁻¹² and the sign of Δt′ stays positive.</p>
+          </section>
+          <section class="work-item" id="task-3-6-b">
+            <h4><a class="task-id" href="#task-3-6-b" aria-label="Link to task 3.6b">3.6b</a> Compare boosted kernel evaluations</h4>
+            <p>Use the 3.2b massive flat kernel on the three displacements in 3.6a, and repeat with the spacelike displacement (0,1).</p>
+            <p class="check"><strong>Check.</strong> Verify equal timelike values to 10⁻¹² and exact zero in each spacelike case.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>In a common interior region, compare pairs with the same invariant separation and different rapidities, using matched bins and a common observable.</p>
+            <p class="check"><strong>Check.</strong> Report their difference with sampling uncertainty at two densities and repeat with a tighter boundary exclusion.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

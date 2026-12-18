@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interacting matter · Open Research · DMS Institute</title>
+  <meta name="description" content="Identify which ingredients of gauge dynamics and fermion matter can be recovered in a common model.">
+  <link rel="canonical" href="https://dmsinstitute.org/research/emergent-spacetime/interacting-matter/">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+  <script src="/js/research-problems.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / <a href="/research/emergent-spacetime/">Emergent Spacetime and Gravity</a></div>
+      <h1>Interacting matter</h1>
+      <p>Identify which ingredients of gauge dynamics and fermion matter can be recovered in a common model.</p>
+    </div>
+
+    <h2 class="group">Subproblems</h2>
+    <div class="subproblems">
+        <details class="subproblem" id="task-7-1">
+          <summary>7.1 Verify U(1) link covariance</summary>
+          <section class="work-item" id="task-7-1-a">
+            <h4><a class="task-id" href="#task-7-1-a" aria-label="Link to task 7.1a">7.1a</a> Derive endpoint gauge covariance</h4>
+            <p>For each edge i→j let U′ᵢⱼ=e^(iθᵢ)Uᵢⱼe^(−iθⱼ). Multiply factors on paths s→a→t and s→b→t.</p>
+            <p class="check"><strong>Check.</strong> Show the internal phase cancels on each path and their sum acquires the same endpoint phase.</p>
+          </section>
+          <section class="work-item" id="task-7-1-b">
+            <h4><a class="task-id" href="#task-7-1-b" aria-label="Link to task 7.1b">7.1b</a> Check covariance on a diamond</h4>
+            <p>Use edge angles (0.1,0.2,0.3,0.4) for edges (sa,at,sb,bt) and vertex angles (0.5,0.7,1.2,−0.3) for (s,a,b,t).</p>
+            <p class="check"><strong>Check.</strong> Compare transformed path sum to the predicted phase times the original, within 10⁻¹², and confirm its magnitude stays fixed.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>On a four-event diamond, put phases on directed links, transform them with independent endpoint phases, and build a path-sum kernel.</p>
+            <p class="check"><strong>Check.</strong> Show the predicted endpoint transformation of the kernel and invariance of the magnitude of a chosen matrix element.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-7-2">
+          <summary>7.2 Detect a gauge-invariant loop</summary>
+          <section class="work-item" id="task-7-2-a">
+            <h4><a class="task-id" href="#task-7-2-a" aria-label="Link to task 7.2a">7.2a</a> Compute a pure-gauge control</h4>
+            <p>Use θ=(0.5,0.7,1.2,−0.3) and Uᵢⱼ=e^(i(θᵢ−θⱼ)) on the diamond.</p>
+            <p class="check"><strong>Check.</strong> Verify the phase of Pₐ times the complex conjugate of Pᵦ is zero to 10⁻¹².</p>
+          </section>
+          <section class="work-item" id="task-7-2-b">
+            <h4><a class="task-id" href="#task-7-2-b" aria-label="Link to task 7.2b">7.2b</a> Inject nontrivial holonomy</h4>
+            <p>Multiply edge s→a in 7.2a by e^(iπ/3), then rephase vertices by (0.4,0.3,0.2,0.1).</p>
+            <p class="check"><strong>Check.</strong> Verify arg(UₛₐUₐₜ conj(UₛᵦUᵦₜ)) is π/3 before and after rephasing.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>On the same diamond, form the relative phase of transports along the two directed paths between its endpoints.</p>
+            <p class="check"><strong>Check.</strong> Recover a unit phase for pure-gauge links and a specified nontrivial phase after changing one edge. Test invariance with random vertex phases.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-7-3">
+          <summary>7.3 Compare scalar and spinor propagation</summary>
+          <section class="work-item" id="task-7-3-a">
+            <h4><a class="task-id" href="#task-7-3-a" aria-label="Link to task 7.3a">7.3a</a> Construct a free Dirac reference</h4>
+            <p>Use H(k)=kσ₁+mσ₃, k=3,m=4. Compute eigenvalues and verify the square of H equals (k²+m²)I.</p>
+            <p class="check"><strong>Check.</strong> Require eigenvalues ±5 and exact matrix-square equality.</p>
+          </section>
+          <section class="work-item" id="task-7-3-b">
+            <h4><a class="task-id" href="#task-7-3-b" aria-label="Link to task 7.3b">7.3b</a> Construct the time-evolution benchmark</h4>
+            <p>For H in 7.3a use U(t)=cos(5t)I−i sin(5t)H/5. Compare at t=0.1 and 0.4 with a matrix exponential.</p>
+            <p class="check"><strong>Check.</strong> Require agreement within 10⁻¹² and check U†U=I.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>Implement a free 1+1D Dirac kernel using an explicit derivative of the scalar kernel and test a flat benchmark.</p>
+            <p class="check"><strong>Check.</strong> Compare its independent matrix components with the continuum kernel on interior timelike pairs and record errors under refinement.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-7-4">
+          <summary>7.4 Search for extra low-energy modes</summary>
+          <section class="work-item" id="task-7-4-a">
+            <h4><a class="task-id" href="#task-7-4-a" aria-label="Link to task 7.4a">7.4a</a> Count zeros of a doubling control</h4>
+            <p>Sample k=2πj/N for j=0,…,N−1 on a periodic lattice for even N=16 and 32. Compare dispersion functions sin k and 2sin(k/2) on the sampled points.</p>
+            <p class="check"><strong>Check.</strong> Verify the first has two grid zeros and the second one using threshold 10⁻¹². Interpret only the sampled dispersions.</p>
+          </section>
+          <section class="work-item" id="task-7-4-b">
+            <h4><a class="task-id" href="#task-7-4-b" aria-label="Link to task 7.4b">7.4b</a> Identify where the extra mode lives</h4>
+            <p>On N=16 build Fourier vectors for k=0 and k=π. Apply the periodic centred-difference operator.</p>
+            <p class="check"><strong>Check.</strong> Verify both derivatives vanish and their inner product vanishes within 10⁻¹².</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For a small free fermion operator at two resolutions, inspect its lowest singular modes and their overlaps with a chosen long-wavelength basis.</p>
+            <p class="check"><strong>Check.</strong> Compare with a known discretization that has extra modes. Report unresolved modes and the spectral window tested.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-7-5">
+          <summary>7.5 Audit candidate chiral charges</summary>
+          <section class="work-item" id="task-7-5-a">
+            <h4><a class="task-id" href="#task-7-5-a" aria-label="Link to task 7.5a">7.5a</a> Audit a vectorlike charge control</h4>
+            <p>Take left-handed charge list (1,−1,2,−2). Compute Σq and Σq³.</p>
+            <p class="check"><strong>Check.</strong> Verify both equal zero. Identify the cancellation by pairs.</p>
+          </section>
+          <section class="work-item" id="task-7-5-b">
+            <h4><a class="task-id" href="#task-7-5-b" aria-label="Link to task 7.5b">7.5b</a> Distinguish two anomaly checks</h4>
+            <p>For left-handed charges (1,1,−2), compute Σq and Σq³.</p>
+            <p class="check"><strong>Check.</strong> Verify Σq=0 and Σq³=−6, and classify the two checks separately.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For one specified abelian set of left-handed charges, compute its cubic and mixed gravitational anomaly coefficients from the charge list.</p>
+            <p class="check"><strong>Check.</strong> Cross-check by hand and by code with a vectorlike control and a deliberately anomalous set. State the anomaly conditions tested.</p>
+          </details>
+        </details>
+        <details class="subproblem" id="task-7-6">
+          <summary>7.6 Check a lowest-order Ward identity</summary>
+          <section class="work-item" id="task-7-6-a">
+            <h4><a class="task-id" href="#task-7-6-a" aria-label="Link to task 7.6a">7.6a</a> Derive a finite gauge identity</h4>
+            <p>Use S=Re(conj(ψ₀)e^(iA)ψ₁) and gauge variation (ψ₀,ψ₁,A)→(e^(iθ)ψ₀,ψ₁,A+θ).</p>
+            <p class="check"><strong>Check.</strong> Show dS/dθ=0 for that variation. Give a noninvariant added term that depends on A alone.</p>
+          </section>
+          <section class="work-item" id="task-7-6-b">
+            <h4><a class="task-id" href="#task-7-6-b" aria-label="Link to task 7.6b">7.6b</a> Check the finite-difference identity</h4>
+            <p>In 7.6a take ψ₀=1+i, ψ₁=2−i, A=0.4 and central step 10⁻⁴. Repeat after adding sin A.</p>
+            <p class="check"><strong>Check.</strong> Check the derivative without the term is within 10⁻¹⁰ of zero. Check it is cos(0.4) with the term within 10⁻⁸.</p>
+          </section>
+          <details class="research-target">
+            <summary>Broader research target</summary>
+            <p>For one chosen finite abelian matter action, vary the field and links by an infinitesimal local phase, and derive the resulting discrete identity.</p>
+            <p class="check"><strong>Check.</strong> Verify the identity with central finite differences at several step sizes. Include a deliberately noncovariant term as a negative control.</p>
+          </details>
+        </details>
+    </div>
+    <p class="problem-help"><a href="/research/emergent-spacetime/#contribute">How to submit a result</a></p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

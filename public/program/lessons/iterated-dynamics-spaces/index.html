@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iterated Dynamics Spaces · DMSI Program</title>
+  <meta name="description" content="What the finite, Lean-checked results say about grouping paths into motifs.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="spacer"></span>
+    <nav><a href="/program/#paper-lessons">DMSI Program</a></nav>
+  </header>
+  <main class="landing program-page">
+    <div class="hero">
+      <h1>Iterated Dynamics Spaces</h1>
+      <p>What the finite, Lean-checked results say about grouping paths into motifs.</p>
+      <p><a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/papers/iterated-dynamics-spaces.md">Read the original paper</a></p>
+    </div>
+
+    <section class="theory">
+      <h2 class="group">30-second explanation</h2>
+      <p>The framework starts with points and paths, then considers structures built out of paths. Grouping a set of states into a single motif can simplify a model, but grouping incompatible states can create transitions that the original model could never make.</p>
+      <h2 class="group">Result to cite</h2>
+      <p>The paper gives Lean-checked results for finite rewrite systems. Its motif-promotion theorems use bisimulation, a way to compare states by the transitions they can match, to study what is preserved by collapsing states.</p>
+      <h2 class="group">Scope of the evidence</h2>
+      <p>The machine-checked claims are about the definitions and assumptions in the formal model. A physical or cognitive application needs its own mapping and evidence.</p>
+      <h2 class="group">Practice answering aloud</h2>
+      <p>How can grouping two states create a phantom shortcut?</p>
+      <details>
+        <summary>Show a sample answer</summary>
+        <p>A path may enter through a transition to one state and leave through a transition available only from the other. The merged model connects the two even if the original model supplies no such route.</p>
+      </details>
+      <p><a href="/program/#paper-lessons">Back to all paper lessons</a></p>
+    </section>
+  </main>
+</body>
+</html>
