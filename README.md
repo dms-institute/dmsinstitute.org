@@ -30,14 +30,14 @@ Lean-English is a small kernel on the Worker: unfolding is definitional equality
 
 ## Community Science
 
-[`/science/`](public/science/index.html) links to the Problem Desk and
-the open [science world model](https://github.com/dmsinstitute/world-model/tree/main/OpenScience_WM).
+[`/research/`](public/research/index.html) links to the Problem Desk and
+the open [science world model](https://git.dmsinstitute.org/DMSI/world-model/src/branch/main/OpenScience_WM).
 The desk is a static export from the FEL/WMFS checker. To regenerate it,
 clone `world-model` next to this repo and run the following from this checkout:
 
 ```bash
 python3 ../world-model/tools/wmfs.py desk ../world-model/OpenScience_WM \
-  --html public/science/desk/index.html
+  --html public/research/desk/index.html
 ```
 
 Review the resulting HTML diff before committing the refreshed desk.
