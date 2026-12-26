@@ -308,6 +308,7 @@ function gatePage(opts: {
     <span class="spacer"></span>
     <nav>
       <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
       <a href="/fel/">FEL</a>
       <a href="/papers/">Papers</a>
       <a href="/contact/">Contact</a>

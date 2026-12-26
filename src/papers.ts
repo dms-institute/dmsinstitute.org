@@ -254,6 +254,7 @@ function paperPage(paper: SitePaper, opts?: { isNew?: boolean }): string {
     <span class="spacer"></span>
     <nav>
       <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
       <a href="/fel/">FEL</a>
       <a href="/papers/" aria-current="page">Papers</a>
       <a href="/contact/">Contact</a>

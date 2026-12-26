@@ -28,7 +28,7 @@ FEL is a precision dictionary: each sense has one authoritative definition. `dep
 
 Lean-English is a small kernel on the Worker: unfolding is definitional equality; `sorry` does not close; instance tests are syntactic support. It is **not Lean 4**. Prompting an LLM to keep FEL meanings is not a forcing function; retrieval plus the kernel is. Nothing here is `physical_validation`.
 
-## Community Science
+## Open Research
 
 [`/research/`](public/research/index.html) links to the Problem Desk and
 the open [science world model](https://git.dmsinstitute.org/DMSI/world-model/src/branch/main/OpenScience_WM).
