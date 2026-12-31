@@ -1,4 +1,4 @@
-DMST Emergent Spacetime and Gravity Project — research submission (email fallback; GitHub issues preferred)
+DMST Emergent Spacetime and Gravity Project — research submission (email fallback; GitHub pull requests preferred)
 
 Task ID and link:
 Result (pass, fail, or inconclusive):
