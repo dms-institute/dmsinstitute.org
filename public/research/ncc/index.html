@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Correlates of Consciousness · DMS Institute</title>
+  <meta name="description" content="What physical and computational relationships determine what we experience? The long-term goal is to identify what a change of substrate would have to preserve for an experience to remain the same.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+  <link rel="stylesheet" href="/css/research.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">research</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/">DMSI Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/research/" aria-current="page">Open Research</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark"><a href="/research/">Open Research</a> / NCC program</div>
+      <h1>Neural Correlates of Consciousness (NCC)</h1>
+      <p>What physical and computational relationships determine what we experience? The long-term goal is to identify what a change of substrate would have to preserve for an experience to remain the same.</p>
+    </div>
+    <p>Compare DMST, integrated information theory, global neuronal workspace, higher-order theories, recurrent processing or your own account on equal terms. State the assumption linking each observable to experience. A change in behavior can reveal a causal dependency. It cannot by itself establish what someone felt.</p>
+    <h2 class="group">Start with a four-trial experiment</h2>
+    <p>Download <a href="/research/ncc/intervention.py" download>intervention.py</a> and run <code>python3 intervention.py</code>. Each pair shows a binary choice and a high-confidence flag. Can you tell the models apart before disabling their monitors? See NCC-3a for the check. This is a toy model of a causal dependency.</p>
+    <h2 class="group">Six open research tracks</h2>
+    <details class="subproblem" id="NCC-1a">
+      <summary>NCC-1a · Qualia</summary>
+      <p><strong>What determines the color someone sees?</strong></p>
+      <p>Use CPB-050 to compare two accounts of why the same image can look different. Specify one change to the surrounding illumination cues while holding the target pixels fixed.</p>
+      <p class="check"><strong>Check</strong> · Give the predicted direction of the color match for each account. Include a control with unchanged cues and flag any account that leaves the direction open.</p>
+    </details>
+    <details class="subproblem" id="NCC-2a">
+      <summary>NCC-2a · Binding and boundaries</summary>
+      <p><strong>When do signals belong to one experience?</strong></p>
+      <p>Build two coupled modules and vary the links between them. Use CPB-022 to ask when information presented to one side can guide choices on the other.</p>
+      <p class="check"><strong>Check</strong> · Measure transfer in both directions before cutting links, after cutting them and after restoration. Check that each module still solves its own task. Explain what extra assumption would connect transfer to a unified subject.</p>
+    </details>
+    <details class="subproblem" id="NCC-3a">
+      <summary>NCC-3a · Meta-awareness</summary>
+      <p><strong>Can monitoring fail while discrimination survives?</strong></p>
+      <p>Run the four trials in <a href="/research/ncc/intervention.py" download>intervention.py</a> with Python 3. Both models start with identical choices and confidence. Only one requires its monitor to make a choice. Relate the manipulation to CPB-034 and CPB-040.</p>
+      <p class="check"><strong>Check</strong> · Verify that disabling monitoring changes the models’ agreement on two of four choices, suppresses high confidence in both and leaves no difference after restoration. Pass integer noise values as command-line arguments and find a condition where the test loses power.</p>
+    </details>
+    <details class="subproblem" id="NCC-4a">
+      <summary>NCC-4a · Temporal experience</summary>
+      <p><strong>Does a longer interval feel longer, or is it remembered that way?</strong></p>
+      <p>For CPB-044, compare a model that changes the rate of an internal clock with one that changes memory encoding. Match their delayed duration estimates for the same oddball stimulus.</p>
+      <p class="check"><strong>Check</strong> · Predict an immediate duration match and a delayed estimate under both models. State which timing or memory manipulation separates them and what outcome would reject each account.</p>
+    </details>
+    <details class="subproblem" id="NCC-5a">
+      <summary>NCC-5a · Substrate dependence</summary>
+      <p><strong>Which properties of an implementation matter?</strong></p>
+      <p>Implement one small recurrent circuit in continuous time and as a discrete approximation. Match inputs and baseline outputs, then apply the same brief perturbation at several phases.</p>
+      <p class="check"><strong>Check</strong> · Report the largest trajectory difference as the step size decreases. Check a second solver before attributing any discrepancy to the substrate. State which physical properties the simulation omits.</p>
+    </details>
+    <details class="subproblem" id="NCC-6a">
+      <summary>NCC-6a · Experience preservation</summary>
+      <p><strong>What would a replacement have to preserve?</strong></p>
+      <p>Propose a mapping between the internal states of two systems that agree on baseline tasks. Specify a candidate invariant and a set of matched internal interventions before testing the mapping.</p>
+      <p class="check"><strong>Check</strong> · Check whether intervening before mapping gives the same predicted state as mapping before intervening. Supply a counterexample or a bound over the tested states. Explain separately what remains unknown about subjective continuity and personal identity.</p>
+    </details>
+    <h2 class="group">Contribute a result</h2>
+    <p>Choose a track and record two predictions before running the check. Match baseline behavior, specify the intervention and controls, and distinguish disagreement from a missing prediction. Include inputs, code or derivation, actual output and limitations. Negative and inconclusive results are welcome.</p>
+    <p>Use the <a href="/research/consciousness/">100-case Consciousness Phenomena Benchmark</a> to choose a target. Link the relevant <a href="https://git.dmsinstitute.org/DMSI/dmst-wm/src/branch/main/Consciousness_WM">world model</a> claims and use <a href="/fel/">FEL</a> to check deductions from explicit premises. Keep empirical evidence separate from proofs.</p>
+    <p>Include the task ID when you <a href="https://git.dmsinstitute.org/DMSI/open-research/issues/new">submit a result</a> or <a href="/contact/">contact DMSI</a>.</p>
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">DMSI Program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://git.dmsinstitute.org/DMSI">DMSI Git</a>
+      <a href="https://github.com/dms-institute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>
