@@ -31,15 +31,15 @@
       <h1>Neural Correlates of Consciousness (NCC)</h1>
       <p>What physical and computational relationships determine what we experience? The long-term goal is to identify what a change of substrate would have to preserve for an experience to remain the same.</p>
     </div>
-    <h2 class="group"><a href="/research/ncc/qualia/">Qualia subprogram · Synesthesia and dreams</a></h2>
-    <p>If a letter evokes red while you are awake, does it evoke red in a dream? Explore twelve tasks, including four on <a href="/research/ncc/qualia/#lucid-dreaming">lucid dreaming</a>, and try a color-matching experiment with synthetic reports.</p>
+    <h2 class="group"><a href="/research/ncc/qualia/">Qualia subprogram · Synesthesia, dreams and meditation</a></h2>
+    <p>If a letter evokes red while you are awake, does it evoke red in a dream? Explore <a href="/research/ncc/qualia/#lucid-dreaming">lucid dreaming</a>, <a href="/research/ncc/qualia/#meditation">meditative emptiness, NDE void reports and breathwork imagery</a>.</p>
     <p>Compare DMST, integrated information theory, global neuronal workspace, higher-order theories, recurrent processing or your own account on equal terms. State the assumption linking each observable to experience. A change in behavior can reveal a causal dependency. It cannot by itself establish what someone felt.</p>
     <h2 class="group">Start with a four-trial experiment</h2>
     <p>Download <a href="/research/ncc/intervention.py" download>intervention.py</a> and run <code>python3 intervention.py</code>. Each pair shows a binary choice and a high-confidence flag. Can you tell the models apart before disabling their monitors? See NCC-3a for the check. This is a toy model of a causal dependency.</p>
-    <h2 class="group">Six open research tracks</h2>
+    <h2 class="group">Seven open research tracks</h2>
     <details class="subproblem" id="NCC-1a">
       <summary>NCC-1a · Qualia</summary>
-      <p><a href="/research/ncc/qualia/">Explore all twelve Qualia tasks</a> · Synesthesia and dreams</p>
+      <p><a href="/research/ncc/qualia/">Explore all sixteen Qualia tasks</a> · Synesthesia, dreams and meditation</p>
       <p><strong>What determines the color someone sees?</strong></p>
       <p>Use CPB-050 to compare two accounts of why the same image can look different. Specify one change to the surrounding illumination cues while holding the target pixels fixed.</p>
       <p class="check"><strong>Check</strong> · Give the predicted direction of the color match for each account. Include a control with unchanged cues and flag any account that leaves the direction open.</p>
@@ -73,6 +73,30 @@
       <p><strong>What would a replacement have to preserve?</strong></p>
       <p>Propose a mapping between the internal states of two systems that agree on baseline tasks. Specify a candidate invariant and a set of matched internal interventions before testing the mapping.</p>
       <p class="check"><strong>Check</strong> · Check whether intervening before mapping gives the same predicted state as mapping before intervening. Supply a counterexample or a bound over the tested states. Explain separately what remains unknown about subjective continuity and personal identity.</p>
+    </details>
+    <details class="subproblem" id="free-will">
+      <summary>NCC-7 · Free will and agency</summary>
+      <p>You realize you’re dreaming. You decide to open a red door, reach for the handle and find it locked. Did you lose the ability to choose, or only the ability to get the outcome you wanted?</p>
+      <p>Test three capacities separately: choosing in response to reasons, revising an intention and recognizing an action as your own. The tests can distinguish mechanisms of agency. They leave open whether someone could choose differently under exactly identical conditions.</p>
+      <div class="work-item" id="NCC-7a">
+        <h4>NCC-7a · Does recognizing a dream change how you choose?</h4>
+        <p><a href="/research/consciousness/">CPB-064 · CPB-084</a></p>
+        <p>In paired dream accounts or a simulation, keep the options fixed and vary a reason to choose one door over another. Compare choices before and after the dreamer recognizes the dream. One model predicts greater sensitivity to reasons after recognition. Another predicts only greater confidence in the choice.</p>
+        <p class="check"><strong>Check</strong> · Score recognition, stated intention, attempted action, outcome and confidence separately. Compare the effect of changing the reason across states. Include transitions with no reported change in lucidity. Mark missing intentions as unknown. A before-and-after difference alone cannot establish that lucidity caused it.</p>
+      </div>
+      <div class="work-item" id="NCC-7b">
+        <h4>NCC-7b · Can reflection change a decision already in progress?</h4>
+        <p><a href="/research/consciousness/">CPB-064</a></p>
+        <p>Build two agents with identical initial choices. Give both a late warning that the chosen route is blocked. In one agent the monitor can revise the plan. In the other it can only describe the plan.</p>
+        <p class="check"><strong>Check</strong> · Cut the monitor’s feedback path while preserving its readout. Compare rerouting rates with and without the warning, then restore the path. Check that both agents still detect the warning and can use either route. Explain what would link the feedback mechanism to conscious reflection.</p>
+      </div>
+      <div class="work-item" id="NCC-7c">
+        <h4>NCC-7c · When does an action feel like mine?</h4>
+        <p><a href="/research/consciousness/">CPB-065</a></p>
+        <p>Compare an account that attributes authorship from the initial intention with one that uses the match between expected and observed consequences. In synthetic trials, vary whether an action was self-selected and whether its outcome matched the prediction independently.</p>
+        <p class="check"><strong>Check</strong> · Predict authorship ratings in all four conditions before examining any data. Include a self-chosen action that fails and an imposed action that succeeds. Report actual control and felt authorship separately.</p>
+      </div>
+      <p>Compare with <a href="/research/ncc/qualia/#lucid-dreaming">the five tasks on dreaming and lucidity</a>.</p>
     </details>
     <h2 class="group">Contribute a result</h2>
     <p>Choose a track and record two predictions before running the check. Match baseline behavior, specify the intervention and controls, and distinguish disagreement from a missing prediction. Include inputs, code or derivation, actual output and limitations. Negative and inconclusive results are welcome.</p>
